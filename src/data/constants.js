@@ -619,7 +619,7 @@ export const projects = [
     title: "Personal Portfolio Website",
     date: "2024",
     description:
-      "Created an online portfolio showcasing my journey, skills, and achievements in software engineering. Explore sections such as About Me, Education, Projects, Skills, Resume, and Contact. Behind the scenes, I used React.js for dynamic UI, HTML5 & CSS3 for styling, JavaScript for interactivity, Styled-Components for responsive design, Git for version control, and GitHub Pages for hosting.",
+      "Created an online portfolio showcasing my journey, skills, and achievements in software engineering. Explore sections such as About Me, Education, Projects, Skills, Resume, and Contact. Behind the scenes, I used React.js for dynamic UI, HTML5 & CSS3 for styling, JavaScript for interactivity, Styled-Components for responsive design, Git for version control, and Netlify for hosting.",
     image:
       porfolioIMG,
     tags: [
@@ -632,7 +632,6 @@ export const projects = [
       "Responsive Design",
       "GitHub",
       "Git",
-      "Netlify",
       "Front-End Development",
       "Web Design",
     ],
