@@ -1,4 +1,5 @@
 import porfolioIMG from "../images/portfolio.png";
+import careerTrackerIMG from "../images/careertracker.png";
 
 // Bio information for the personal portfolio website
 export const Bio = {
@@ -80,6 +81,14 @@ export const skills = [
         image: "https://www.javacodegeeks.com/wp-content/uploads/2014/07/spring-security-project.png",
       },
       {
+        name: "Spring Data JPA / Hibernate",
+        image: "https://cdn.simpleicons.org/hibernate",
+      },
+      {
+        name: "Spring AI",
+        image: "https://cdn.simpleicons.org/spring",
+      },
+      {
         name: "Apache Kafka",
         image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQR_97qcg6FmRWNAxH52wbkexFeoyRU4E7MZi6g9mJNr1Mt-i8_ofuTR3PV&s=10",
       },
@@ -109,7 +118,7 @@ export const skills = [
       },
       {
         name: "NumPy",
-        image: "https://images.seeklogo.com/logo-png/39/2/numpy-logo-png_seeklogo-398690.png",
+        image: "https://cdn.simpleicons.org/numpy",
       },
       {
         name: "Distributed Systems",
@@ -145,6 +154,14 @@ export const skills = [
         image: "https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg",
       },
       {
+        name: "Vite",
+        image: "https://cdn.simpleicons.org/vite",
+      },
+      {
+        name: "shadcn/ui",
+        image: "https://cdn.simpleicons.org/shadcnui/white",
+      },
+      {
         name: "Bootstrap",
         image: "https://upload.wikimedia.org/wikipedia/commons/b/b2/Bootstrap_logo.svg",
       },
@@ -162,7 +179,7 @@ export const skills = [
       },
       {
         name: "Figma",
-        image: "https://camo.githubusercontent.com/6b658edad99e49b4e5101686be48f4a4a8bfa08129ca892ce9d68700898b918d/68747470733a2f2f63646e2d696d616765732d312e6d656469756d2e636f6d2f6d61782f313630302f312a365867664443566e3831415958363858766432492d674032782e706e67",
+        image: "https://cdn.simpleicons.org/figma",
       },
     ],
   },
@@ -201,6 +218,10 @@ export const skills = [
         name: "Vercel",
         image: "https://assets.vercel.com/image/upload/v1588805858/repositories/vercel/logo.png",
       },
+      {
+        name: "Render",
+        image: "https://cdn.simpleicons.org/render/white",
+      },
     ],
   },
   {
@@ -211,12 +232,20 @@ export const skills = [
         image: "https://styles.redditmedia.com/t5_2qm6k/styles/communityIcon_dhjr6guc03x51.png",
       },
       {
+        name: "PostgreSQL",
+        image: "https://upload.wikimedia.org/wikipedia/commons/2/29/Postgresql_elephant.svg",
+      },
+      {
+        name: "Flyway",
+        image: "https://cdn.simpleicons.org/flyway",
+      },
+      {
         name: "SQL Server",
         image: "https://www.dancingnumbers.com/wp-content/uploads/2023/12/microsoft-sql-server-logo.png",
       },
       {
         name: "MongoDB",
-        image: "https://images.icon-icons.com/2415/PNG/512/mongodb_original_wordmark_logo_icon_146425.png",
+        image: "https://cdn.simpleicons.org/mongodb",
       },
       {
         name: "SQLite",
@@ -237,11 +266,11 @@ export const skills = [
     skills: [
       {
         name: "ChatGPT",
-        image: "https://images.seeklogo.com/logo-png/46/1/chatgpt-logo-png_seeklogo-465219.png",
+        image: "https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg",
       },
       {
         name: "Claude",
-        image: "https://images.seeklogo.com/logo-png/55/1/claude-logo-png_seeklogo-554534.png",
+        image: "https://cdn.simpleicons.org/claude",
       },
       {
         name: "GitHub Copilot",
@@ -271,6 +300,14 @@ export const skills = [
         name: "Large Language Models (LLMs)",
         image: "",
       },
+      {
+        name: "OpenAI API",
+        image: null,
+      },
+      {
+        name: "Google Gemini",
+        image: "https://cdn.simpleicons.org/googlegemini",
+      },
     ],
   },
   {
@@ -279,6 +316,18 @@ export const skills = [
       {
         name: "JUnit",
         image: "https://junit.org/junit5/assets/img/junit5-logo.png",
+      },
+      {
+        name: "Testcontainers",
+        image: null,
+      },
+      {
+        name: "Integration Testing",
+        image: null,
+      },
+      {
+        name: "MockMvc",
+        image: null,
       },
       {
         name: "Postman",
@@ -352,7 +401,7 @@ export const skills = [
       },
       {
         name: "Windows",
-        image: "https://images.icon-icons.com/2235/PNG/512/windows_os_logo_icon_134674.png",
+        image: "https://upload.wikimedia.org/wikipedia/commons/8/87/Windows_logo_-_2021.svg",
       },
       {
         name: "Android",
@@ -540,7 +589,30 @@ export const education = [
 // Projects section data
 export const projects = [
   {
-  id: 0,
+    id: 0,
+    title: "CareerTracker: AI-Powered Job Search Platform",
+    date: "2026",
+    description:
+      "Built and launched an open-source, full-stack job search platform that keeps every application, deadline, interview, and follow-up in one place, with a dashboard showing what needs attention today. Paste a job posting or an interview email and the form fills itself in; each job gets a profile-match score with skill gaps, plus a tailored resume and cover letter. Integrated OpenAI and Google Gemini behind a provider-agnostic interface powering 6 AI features, with server-side guardrails that build every resume from real profile records so the AI can reword and prioritize but never invent experience. Built with a Java 21 Spring Boot REST API, PostgreSQL with Flyway migrations, and a React 19 + TypeScript frontend, shipped as a single Docker image with optional password sign-in, rate limiting, and SSRF protection. Backed by 100+ integration tests with JUnit and Testcontainers, CI on GitHub Actions, one-command Docker setup, and one-click deployment to Render.",
+    image: careerTrackerIMG,
+    tags: [
+      "Java",
+      "Spring Boot",
+      "React.js",
+      "TypeScript",
+      "PostgreSQL",
+      "LLMs",
+      "OpenAI",
+      "Spring Security",
+      "Docker",
+      "GitHub Actions",
+    ],
+    category: "Full-Stack Development",
+    github: "https://github.com/gadatiaamaan/CareerTracker",
+    webapp: "",
+  },
+  {
+  id: 1,
   title: "ARC-AGI Benchmark Agent",
   date: "2026",
   description:
@@ -564,7 +636,7 @@ export const projects = [
   },
 
   {
-  id: 1,
+  id: 2,
   title: "VisionAid STATS",
   date: "2025",
   description:
@@ -590,7 +662,7 @@ export const projects = [
   webapp: "https://visionaid-stats-ng.vercel.app",
   },
   {
-  id: 2,
+  id: 3,
   title: "Job Offer Comparison App",
   date: "2025",
   description:
@@ -615,7 +687,7 @@ export const projects = [
   webapp: "",
   },
   {
-    id: 3,
+    id: 4,
     title: "Personal Portfolio Website",
     date: "2024",
     description:
@@ -640,7 +712,7 @@ export const projects = [
     webapp: "https://amaangadatiaportfolio.netlify.app",
   },
   {
-    id: 4,
+    id: 5,
     title: "Low-Code No-Code Platform",
     date: "2023",
     description:
@@ -661,7 +733,7 @@ export const projects = [
     webapp: "",
   },
   {
-    id: 5,
+    id: 6,
     title: "Real-Time Chat Application",
     date: "2023",
     description:
@@ -683,7 +755,7 @@ export const projects = [
     webapp: "",
   },
   {
-    id: 6,
+    id: 7,
     title: "Expression-Based Evaluator",
     date: "2023",
     description:
@@ -704,7 +776,7 @@ export const projects = [
     github: "https://github.com/gadatiaamaan/Expression-Based-Evaluator.git"
   },
   {
-    id: 7,
+    id: 8,
     title: "Bank ATM System",
     date: "2023",
     description:
@@ -722,7 +794,7 @@ export const projects = [
     webapp: "",
   },
   {
-    id: 8,
+    id: 9,
     title: "Spell Checker and Word Suggestion Program",
     date: "2022",
     description:
@@ -741,7 +813,7 @@ export const projects = [
     webapp: "",
   },
   {
-    id: 9,
+    id: 10,
     title: "Matrix Calculator",
     date: "2022",
     description:
@@ -759,7 +831,7 @@ export const projects = [
     webapp: "",
   },
   {
-    id: 10,
+    id: 11,
     title: "N-Queens Problem Solver",
     date: "2021",
     description:
