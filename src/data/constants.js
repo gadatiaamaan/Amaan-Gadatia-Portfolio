@@ -195,6 +195,7 @@ export const concepts = [
 /*
  * Experiences section data
  * The first three highlights are always visible; the rest open with a button.
+ * `shortName` is used where other sections link to a role or school.
  * `alsoUses` links a role or project to a skill without showing an extra tag.
  */
 export const experiences = [
@@ -226,6 +227,7 @@ export const experiences = [
     img: "logos/abraham.webp",
     role: "Software Engineer & Client Specialist",
     company: "Abraham Technologies LLC",
+    shortName: "Abraham Technologies",
     date: "Dec 2023 - Dec 2025",
     highlights: [
       "Early, core member of a lean startup, working across software engineering, client relations, and business development.",
@@ -245,6 +247,7 @@ export const experiences = [
     img: "logos/infosys.webp",
     role: "Full-Stack Developer Intern",
     company: "Infosys Limited",
+    shortName: "Infosys",
     date: "Jun 2023 - Aug 2023",
     highlights: [
       "Led a group of interns building the NoCode Platform, a full-stack web application, and contributed to both the front end and back end.",
@@ -264,6 +267,7 @@ export const experiences = [
     img: "logos/iu.webp",
     role: "Information Technology Support Specialist",
     company: "Indiana University - University Information Technology Services",
+    shortName: "Indiana University",
     date: "Sept 2022 - May 2023",
     highlights: [
       "Delivered tier 1 technical support to students, faculty, and staff by phone, email, chat, and walk-in.",
@@ -281,6 +285,7 @@ export const experiences = [
     img: "logos/lilly.svg",
     role: "Contracting Department Co-Op Intern",
     company: "Eli Lilly and Company",
+    shortName: "Eli Lilly",
     date: "Jun 2019 - Jul 2020",
     highlights: [
       "Built and managed the Contracting Department web page.",
@@ -296,12 +301,121 @@ export const experiences = [
   },
 ];
 
+/*
+ * Strengths section data
+ * Each strength needs a fact from a role, project, or school, and `evidence` lists their ids.
+ * The job match uses these too.
+ */
+export const strengths = [
+  {
+    title: "Solving problems",
+    items: [
+      {
+        name: "Problem solving",
+        proof: "Resolved production incidents and payment reconciliation failures, and helped cut system latency by about 70%.",
+        evidence: ["usaa"],
+      },
+      {
+        name: "Critical thinking",
+        proof: "Weigh the trade-offs before choosing a design, and write down why. The overview of my login app explains why it uses sessions and not tokens.",
+        evidence: ["login-auth"],
+      },
+      {
+        name: "Creativity",
+        proof: "Designed a drag-and-drop builder that lets people create web pages without writing code.",
+        evidence: ["infosys"],
+      },
+      {
+        name: "Attention to detail",
+        proof: "Tested a bank ledger by cutting it off at every byte, to prove that it recovers from a crash at any point.",
+        evidence: ["bank-atm"],
+      },
+    ],
+  },
+  {
+    title: "Always growing",
+    items: [
+      {
+        name: "Willingness to learn",
+        proof: "Earned a master's in AI with a 4.0 and an Oxford AI certificate while working full-time.",
+        evidence: ["georgia-tech", "oxford"],
+      },
+      {
+        name: "Adaptability",
+        proof: "Moved from contract administration to IT support, a startup, and large-scale payment systems, learning a new field each time.",
+        evidence: ["lilly", "iu", "abraham", "usaa"],
+      },
+      {
+        name: "Curiosity",
+        proof: "Built classic data structures from scratch, including the kind of tree behind many databases.",
+        evidence: ["b-tree", "search-tree"],
+      },
+      {
+        name: "Openness to feedback",
+        proof: "Work with code reviews as part of weekly releases, and go back to rebuild my own early projects when I know a better way.",
+        evidence: ["usaa", "matrix-calculator"],
+      },
+    ],
+  },
+  {
+    title: "Working with people",
+    items: [
+      {
+        name: "Communication",
+        proof: "Connected technical and client-facing teams at a startup, and gave technical support to students, faculty, and staff.",
+        evidence: ["abraham", "iu"],
+      },
+      {
+        name: "Teamwork",
+        proof: "Build payment systems alongside architects, product owners, treasury, and procurement.",
+        evidence: ["usaa"],
+      },
+      {
+        name: "Leadership",
+        proof: "Led a group of interns building a full-stack platform, and led the accessibility work on an open-source app.",
+        evidence: ["infosys", "visionaid"],
+      },
+      {
+        name: "Empathy",
+        proof: "Made a training platform work with keyboards and screen readers for students with visual impairments.",
+        evidence: ["visionaid"],
+      },
+    ],
+  },
+  {
+    title: "Getting it done",
+    items: [
+      {
+        name: "Ownership",
+        proof: "Took CareerTracker from an idea to a released product, including its tests, documentation, and deployment.",
+        evidence: ["careertracker"],
+      },
+      {
+        name: "Dependability",
+        proof: "Support weekly releases, with testing and rollback plans, for systems that pay out more than $58 billion a year.",
+        evidence: ["usaa"],
+      },
+      {
+        name: "Time management",
+        proof: "Delivered an internship project on time and within budget, and kept straight A's alongside a full-time job.",
+        evidence: ["infosys", "georgia-tech"],
+      },
+      {
+        name: "Initiative",
+        proof: "Went beyond engineering at a startup to help recruit new clients and grow the business.",
+        evidence: ["abraham"],
+      },
+    ],
+  },
+];
+
 // Education section data
 export const education = [
   {
     id: "georgia-tech",
     img: "logos/gt.webp",
     school: "Georgia Institute of Technology",
+    shortName: "Georgia Tech",
     degree: "Master of Science, Computer Science (Artificial Intelligence Specialization)",
     date: "Aug 2024 - May 2026",
     grade: "4.0 GPA",
@@ -316,6 +430,7 @@ export const education = [
     id: "oxford",
     img: "logos/oxford.webp",
     school: "University of Oxford, Saïd Business School",
+    shortName: "Oxford",
     degree: "Oxford Artificial Intelligence Programme (Executive Certificate)",
     date: "Sep 2026 - Nov 2026",
     grade: "Completed",
@@ -329,6 +444,7 @@ export const education = [
     id: "purdue",
     img: "logos/purdue.webp",
     school: "Purdue University, Purdue School of Science - PUI",
+    shortName: "Purdue University",
     degree: "Bachelor of Science, Computer Science (Minor in Mathematics)",
     date: "Aug 2020 - Dec 2023",
     grade: "3.61 GPA",

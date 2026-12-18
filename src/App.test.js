@@ -3,7 +3,8 @@ import path from 'path';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import emailjs from '@emailjs/browser';
 import App from './App';
-import { concepts, education, experiences, projects, skills } from './data/constants';
+import { concepts, education, experiences, projects, skills, strengths } from './data/constants';
+import { getSource } from './data/evidence';
 import { matchByKeyword } from './data/jobMatch';
 import { glyphs } from './components/Skills/glyphs';
 
@@ -105,6 +106,27 @@ test('keyword match ignores everyday words that look like skills', () => {
   expect(names('JavaScript')).toEqual(['JavaScript']);
   expect(names('C++ and C#')).toEqual(['C++', 'C#']);
   expect(names("Master's degree in Computer Science")).toEqual(['Computer science degree']);
+});
+
+test('every strength points to real entries', () => {
+  strengths.flatMap((group) => group.items).forEach(({ name, proof, evidence }) => {
+    expect([name, Boolean(proof), evidence.length > 0 && evidence.every(getSource)]).toEqual([name, true, true]);
+  });
+});
+
+test('a strength links to the work that shows it', () => {
+  render(<App />);
+  const section = within(document.getElementById('strengths'));
+  expect(within(section.getByText('Teamwork').closest('li')).getByText('USAA')).toHaveAttribute('href', '#experience-usaa');
+  fireEvent.click(within(section.getByText('Ownership').closest('li')).getByText('CareerTracker'));
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+});
+
+test('keyword match finds strengths, but not everyday uses of the words', () => {
+  const names = (text) => matchByKeyword(text).requirements.map(({ requirement }) => requirement);
+  expect(names('Strong written and verbal communication, a quick learner, and a team player who takes ownership.'))
+    .toEqual(['Willingness to learn', 'Communication', 'Teamwork', 'Ownership']);
+  expect(names('We build communication tools for home ownership. Meet our leadership team.')).toEqual([]);
 });
 
 test('confirms a sent message and clears the form', async () => {

@@ -6,6 +6,7 @@ import Experience from './components/Experience';
 import Projects from './components/Projects';
 import JobMatch from './components/JobMatch';
 import Skills from './components/Skills';
+import Strengths from './components/Strengths';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -22,6 +23,7 @@ function App() {
       <main>
         <Introduction />
         <Experience />
+        <Strengths onOpenProject={setProject} />
         <Education />
         <Projects onOpen={setProject} />
         <JobMatch onOpenProject={setProject} />

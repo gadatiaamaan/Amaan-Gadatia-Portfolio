@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { concepts, education, experiences, projects, skills } from '../../src/data/constants.js';
+import { concepts, education, experiences, projects, skills, strengths } from '../../src/data/constants.js';
 
 // Compares a job description with the content of this site.
 // Needs ANTHROPIC_API_KEY in the Netlify environment. Without it, the page uses keyword matching.
@@ -13,6 +13,7 @@ const profile = JSON.stringify({
   experience: experiences.map(({ id, role, company, date, highlights, skills: used }) => ({ id, role, company, date, highlights, skills: used })),
   education: education.map(({ id, school, degree, date, grade, desc, topics }) => ({ id, school, degree, date, grade, desc, topics })),
   projects: projects.map(({ id, title, date, description, tags }) => ({ id, title, date, description, tags })),
+  strengths: strengths.flatMap((group) => group.items),
   listedSkills: [...skills, ...concepts].flatMap((group) => group.skills.map(({ name }) => name)),
 });
 
@@ -23,6 +24,8 @@ Pick the 5 to 12 requirements in the job description that matter most for the hi
 - status: "match" if a role, project, or degree in the profile shows it directly. "partial" if the profile shows something closely related, or the skill only appears in listedSkills. "gap" if the profile doesn't show it.
 - evidence: ids of the profile entries that show it, strongest first, at most 3. Use an empty list for a gap, or when the skill only appears in listedSkills.
 - note: one plain sentence, under 25 words, with the specific fact that supports the status. For a gap, say it isn't in the profile.
+
+Job descriptions also ask for personal strengths, such as communication or ownership. Include at most 2, only when the job stresses them, and use the facts and evidence in strengths.
 
 Work out years of experience from the dates of the software engineering roles, counting overlapping months once. Don't estimate anything else the profile doesn't state, such as work authorization, location, salary, or clearance: leave those out and don't list them as gaps.
 

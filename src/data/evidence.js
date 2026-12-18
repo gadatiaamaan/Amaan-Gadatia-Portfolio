@@ -46,8 +46,8 @@ export const sortByEvidence = (list) =>
 
 // One role, project, or school by id, for showing the evidence behind a job match
 const sources = new Map([
-  ...experiences.map(({ id, company }) => [id, { type: "experience", label: company, href: `#experience-${id}` }]),
-  ...education.map(({ id, school }) => [id, { type: "education", label: school, href: `#education-${id}` }]),
+  ...experiences.map(({ id, company, shortName }) => [id, { type: "experience", label: shortName || company, href: `#experience-${id}` }]),
+  ...education.map(({ id, school, shortName }) => [id, { type: "education", label: shortName || school, href: `#education-${id}` }]),
   ...projects.map((project) => [
     project.id,
     { type: "project", label: project.title.split(":")[0], project },

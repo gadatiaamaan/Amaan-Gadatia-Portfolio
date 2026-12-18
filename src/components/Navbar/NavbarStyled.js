@@ -41,7 +41,7 @@ export const Brand = styled.a`
 export const Links = styled.nav`
   display: flex;
   gap: 4px;
-  @media (max-width: 860px) {
+  @media (max-width: 1080px) {
     display: ${({ $open }) => ($open ? 'flex' : 'none')};
     position: absolute;
     top: 68px;
@@ -68,7 +68,7 @@ export const NavLink = styled.a`
     color: var(--text);
     background: var(--raised);
   }
-  @media (max-width: 860px) {
+  @media (max-width: 1080px) {
     padding: 12px;
     font-size: 18px;
   }
@@ -99,7 +99,7 @@ export const IconButton = styled.button`
 
 export const MenuButton = styled(IconButton)`
   display: none;
-  @media (max-width: 860px) {
+  @media (max-width: 1080px) {
     display: grid;
   }
 `;

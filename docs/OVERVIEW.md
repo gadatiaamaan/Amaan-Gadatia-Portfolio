@@ -11,6 +11,7 @@ Most portfolios list skills and ask the reader to take them on trust. Recruiters
 This one shows the evidence:
 
 - **Job match:** paste a job description and see which requirements are met, with the role, project, or degree behind each one. It shows the gaps too.
+- **Strengths with proof:** qualities such as ownership and communication, each with a real example behind it.
 - **Skills with proof:** each skill shows how many roles and projects used it, and selecting it shows which.
 - **Projects in depth:** a short card for each main project, with the full story one click away.
 - **Comfortable anywhere:** works on phones and desktops, in dark and light themes, and with a keyboard.
@@ -19,7 +20,7 @@ This one shows the evidence:
 
 A **React 18** single-page app styled with **Styled Components**, hosted on **Netlify**, with one serverless function that calls the **Claude API**.
 
-- **One source of content:** roles, projects, skills, and education live in one data file. The page, the skill counts, and the AI prompt all read from it, so they can't disagree.
+- **One source of content:** roles, projects, skills, strengths, and education live in one data file. The page, the skill counts, and the AI prompt all read from it, so they can't disagree.
 - **Model output is not trusted:** replies must follow a JSON schema, and evidence can only point to real entries on the site. The server checks again, and a requirement with no evidence behind it is never shown as a match.
 - **Works without AI:** if the function has no key, fails, or is over its limit, the browser does a keyword match and the page says so.
 - **Protected:** the API key stays on the server, input length is limited, the job description is kept separate from the instructions, and each visitor gets five checks every three minutes.
@@ -33,6 +34,7 @@ A **React 18** single-page app styled with **Styled Components**, hosted on **Ne
 |---|---|
 | **Introduction** | Current focus, degree and certificate, and headline results |
 | **Experience** | Roles with their results and technologies |
+| **Strengths** | How I work, with the role, project, or school that shows each strength |
 | **Education** | Georgia Tech, Oxford, and earlier study |
 | **Projects** | Four main projects with images, and a short list of others that expands. Select any for details |
 | **Job match** | Select "Use a sample job", then "Check the match" |
@@ -52,7 +54,7 @@ A list of skills is a claim. Linking each one to real work lets the reader check
 - **Keeping skill counts right.** Projects use different names for the same thing, such as "React.js" and "React". Counts are calculated from the content with a list of equivalent names, never typed in by hand.
 
 **How is it tested?**
-Eleven tests cover the page, including the job match, its fallback, the skill links, and the contact form. Four more cover the function, using a stand-in for the Claude API so they are free to run. Layout was checked at five screen setups, from small phones to desktop.
+Fourteen tests cover the page, including the strengths, the job match, its fallback, the skill links, and the contact form. Four more cover the function, using a stand-in for the Claude API so they are free to run. Layout was checked at five screen setups, from small phones to desktop.
 
 **What happens to a job description someone pastes?**
 It is sent to Anthropic's Claude for the comparison. This site doesn't store it.
@@ -67,7 +69,7 @@ CareerTracker and this portfolio use real screenshots. The other main projects u
 | | |
 |---|---|
 | **Stack** | React 18, Styled Components, Netlify Functions, Claude API, EmailJS |
-| **Tests** | 11 page tests and 4 function tests: `npm test` and `npm run test:api` |
+| **Tests** | 14 page tests and 4 function tests: `npm test` and `npm run test:api` |
 | **AI feature** | Job match, with keyword matching as a fallback |
 | **Setup** | `npm install`, then `npm start` |
 

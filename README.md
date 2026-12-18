@@ -10,6 +10,7 @@ My experience, projects, skills, and education in one responsive React app.
 
 - **Job match.** A recruiter pastes a job description and sees which requirements I meet, each linked to the role, project, or degree that shows it. It uses Claude, and falls back to keyword matching in the browser.
 - **Skills linked to real work.** Each skill shows how many roles and projects used it. Select one to see which.
+- **Strengths with examples.** Soft skills such as communication and ownership, each linked to the work that shows it.
 - **Projects:** the main ones first, more behind a button, and a detail view for each one.
 - **Dark and light themes**, remembered between visits.
 - **Contact form** that reports whether the message was actually sent.
@@ -46,6 +47,7 @@ Nearly everything on the page comes from [`src/data/constants.js`](src/data/cons
 
 - **Add a skill:** put its logo in `public/icons` and set `icon` to the file name. Add `mono: true` if the logo is black. If it has no logo, use a `glyph` from `src/components/Skills/glyphs.js`.
 - **Add a role or project:** list its skills under `skills` or `tags`. The counts in the skills section update automatically. Use `alsoUses` to count a skill without showing a tag.
+- **Add a strength:** give it a `proof` and the ids of the entries behind it in `strengths`. To let the keyword match find it, add how job posts phrase it in `src/data/jobMatch.js`.
 - **Add an image:** put it in `public/images`. Set `illustration: true` on a project if the image isn't a real screenshot.
 - **Leave a small project off the list:** set `unlisted: true`. It still opens from the skills and the job match.
 - **Different names for the same skill**, such as "React.js" and "React", are matched in `src/data/evidence.js`.

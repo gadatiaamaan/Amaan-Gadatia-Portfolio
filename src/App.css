@@ -62,6 +62,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* The animated lines behind the portrait reach past the edge on tablets */
+main {
+  overflow-x: clip;
+}
+
 h1,
 h2,
 h3 {

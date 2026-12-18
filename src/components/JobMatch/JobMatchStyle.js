@@ -91,25 +91,6 @@ export const Item = styled.li`
   }
 `;
 
-export const Sources = styled.ul`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 18px;
-  a,
-  button {
-    display: inline-block;
-    padding: 4px 0;
-    border: 0;
-    background: none;
-    color: var(--accent);
-    font-size: 16px;
-    text-align: left;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-  }
-`;
-
 export const Gaps = styled.p`
   margin: 24px 0 8px;
 `;

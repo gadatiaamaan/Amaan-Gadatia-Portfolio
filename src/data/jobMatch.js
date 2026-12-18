@@ -1,4 +1,4 @@
-import { concepts, skills } from "./constants";
+import { concepts, skills, strengths } from "./constants";
 import { getEvidence } from "./evidence";
 
 // Keyword matching that runs in the browser. It is used when the AI match is unavailable.
@@ -50,6 +50,27 @@ const BACKGROUND = [
   ["Monitoring and incident response", word("observability|monitoring|on-call|incident (?:response|management)"), ["usaa"]],
 ];
 
+// How job posts ask for each strength. Single everyday words such as "communication"
+// or "ownership" are left out, because they often describe the company or the product.
+const STRENGTH_SPELLINGS = {
+  "Problem solving": word("problem[- ]solv(?:ing|ers?)|solv(?:e|ing) (?:complex|hard|difficult) problems"),
+  "Critical thinking": word("critical think(?:ing|ers?)|analytical (?:skills|think(?:ing|ers?))"),
+  Creativity: word("creative (?:think(?:ing|ers?)|problem[- ]solv(?:ing|ers?))"),
+  "Attention to detail": word("attention to detail|detail[- ]oriented"),
+  "Willingness to learn": word("(?:willing(?:ness)?|eager(?:ness)?|desire|ability) to learn|(?:fast|quick|continuous|lifelong) learn(?:ing|ers?)"),
+  Adaptability: word("adaptab(?:le|ility)|fast[- ]paced"),
+  Curiosity: word("curiosity|intellectually curious"),
+  "Openness to feedback": word("(?:open(?:ness)? to|receptive to|receiv(?:e|ing)) (?:constructive )?feedback"),
+  Communication: word("communication skills|(?:strong|excellent|effective|clear) (?:\\w+ (?:and \\w+ )?)?communicat(?:ion|ors?)|communicate (?:clearly|effectively)"),
+  Teamwork: word("teamwork|team players?|cross[- ]functional(?:ly)?|collaborat(?:ive|ion) skills"),
+  Leadership: word("leadership (?:skills|experience|abilities)"),
+  Empathy: word("empathy|empathetic"),
+  Ownership: word("(?:tak(?:e|es|ing)|sense of|end-to-end) ownership"),
+  Dependability: word("dependab(?:le|ility) (?:team|engineer|person)|strong work ethic"),
+  "Time management": word("time[- ]management|manage (?:multiple|competing) priorities|meet(?:ing)? deadlines"),
+  Initiative: word("self[- ]starters?|self[- ]motivated|takes? initiative"),
+};
+
 // Common requirements that are not listed on this site, so the result can say so
 const NOT_LISTED = [
   "Kubernetes", "Terraform", "Azure", "GCP", "Google Cloud", "GraphQL", "gRPC", "Redis", "Elasticsearch",
@@ -67,6 +88,11 @@ export const matchByKeyword = (text) => {
     if (!(SPELLINGS[name] || word(escape(name), "")).test(text)) return;
     const evidence = getEvidence(name).slice(0, 3).map(({ id }) => id);
     requirements.push({ requirement: name, status: evidence.length ? "match" : "partial", evidence, note: "" });
+  });
+  strengths.flatMap((group) => group.items).forEach(({ name, proof, evidence }) => {
+    if (STRENGTH_SPELLINGS[name].test(text)) {
+      requirements.push({ requirement: name, status: "match", evidence: evidence.slice(0, 3), note: proof });
+    }
   });
   NOT_LISTED.forEach((name) => {
     if (word(escape(name), "").test(text)) requirements.push({ requirement: name, status: "gap", evidence: [], note: "" });

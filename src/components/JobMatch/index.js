@@ -1,8 +1,9 @@
 import React, { useRef, useState } from 'react';
 import { Button, ButtonLink, Section, SectionIntro, SectionTitle, TextButton } from '../common/ui';
+import SourceLinks from '../common/SourceLinks';
 import { getSource } from '../../data/evidence';
 import { matchByKeyword } from '../../data/jobMatch';
-import { Actions, Field, Form, Gaps, Item, List, Note, Results, ResultTitle, Sources, Summary } from './JobMatchStyle';
+import { Actions, Field, Form, Gaps, Item, List, Note, Results, ResultTitle, Summary } from './JobMatchStyle';
 
 const MIN_LENGTH = 60;
 const MAX_LENGTH = 15000;
@@ -55,24 +56,6 @@ const toText = ({ summary, requirements }) => {
     block('Not listed', lines('gap')),
     window.location.origin,
   ].filter(Boolean).join('\n\n');
-};
-
-const SourceLinks = ({ evidence, onOpenProject }) => {
-  const sources = evidence.map((id) => ({ id, ...getSource(id) })).filter(({ label }) => label);
-  if (!sources.length) return null;
-  return (
-    <Sources>
-      {sources.map(({ id, label, href, project }) => (
-        <li key={id}>
-          {project ? (
-            <button type="button" onClick={() => onOpenProject(project)}>{label}</button>
-          ) : (
-            <a href={href}>{label}</a>
-          )}
-        </li>
-      ))}
-    </Sources>
-  );
 };
 
 const JobMatch = ({ onOpenProject }) => {
