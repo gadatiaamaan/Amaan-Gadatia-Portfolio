@@ -57,10 +57,10 @@ export const Tile = styled.div`
       border-radius: 6px;
       background: none;
     `}
-  button& {
+  &:is(button) {
     transition: border-color 0.15s, background 0.15s;
   }
-  button&:hover {
+  &:is(button):hover {
     border-color: ${({ $plain }) => ($plain ? 'transparent' : 'var(--accent)')};
     color: ${({ $plain }) => ($plain ? 'var(--accent)' : 'inherit')};
   }

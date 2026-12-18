@@ -11,7 +11,7 @@ Most portfolios list skills and ask the reader to take them on trust. Recruiters
 This one shows the evidence:
 
 - **Job match:** paste a job description and see which requirements are met, with the role, project, or degree behind each one. It shows the gaps too.
-- **Strengths with proof:** qualities such as ownership and communication, each with a real example behind it.
+- **Strengths with proof:** qualities such as ownership and communication, each with a real example one click away.
 - **Skills with proof:** each skill shows how many roles and projects used it, and selecting it shows which.
 - **Projects in depth:** a short card for each main project, with the full story one click away.
 - **Comfortable anywhere:** works on phones and desktops, in dark and light themes, and with a keyboard.
@@ -34,7 +34,7 @@ A **React 18** single-page app styled with **Styled Components**, hosted on **Ne
 |---|---|
 | **Introduction** | Current focus, degree and certificate, and headline results |
 | **Experience** | Roles with their results and technologies |
-| **Strengths** | How I work, with the role, project, or school that shows each strength |
+| **Strengths** | How I work. Select a strength for an example and the work behind it |
 | **Education** | Georgia Tech, Oxford, and earlier study |
 | **Projects** | Four main projects with images, and a short list of others that expands. Select any for details |
 | **Job match** | Select "Use a sample job", then "Check the match" |

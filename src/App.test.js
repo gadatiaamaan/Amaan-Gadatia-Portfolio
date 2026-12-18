@@ -114,11 +114,15 @@ test('every strength points to real entries', () => {
   });
 });
 
-test('a strength links to the work that shows it', () => {
+test('selecting a strength shows an example with links', () => {
   render(<App />);
   const section = within(document.getElementById('strengths'));
-  expect(within(section.getByText('Teamwork').closest('li')).getByText('USAA')).toHaveAttribute('href', '#experience-usaa');
-  fireEvent.click(within(section.getByText('Ownership').closest('li')).getByText('CareerTracker'));
+  expect(section.queryByText('USAA')).not.toBeInTheDocument();
+  fireEvent.click(section.getByText('Teamwork'));
+  expect(section.getByText('USAA')).toHaveAttribute('href', '#experience-usaa');
+  fireEvent.click(section.getByText('Ownership'));
+  expect(section.queryByText('USAA')).not.toBeInTheDocument();
+  fireEvent.click(section.getByText('CareerTracker'));
   expect(screen.getByRole('dialog')).toBeInTheDocument();
 });
 
@@ -127,6 +131,11 @@ test('keyword match finds strengths, but not everyday uses of the words', () => 
   expect(names('Strong written and verbal communication, a quick learner, and a team player who takes ownership.'))
     .toEqual(['Willingness to learn', 'Communication', 'Teamwork', 'Ownership']);
   expect(names('We build communication tools for home ownership. Meet our leadership team.')).toEqual([]);
+  // Every strength can be found by its own name, or by a common phrase that includes it
+  strengths.flatMap((group) => group.items).forEach(({ name }) => {
+    const phrase = { Communication: 'communication skills', Leadership: 'leadership skills', Ownership: 'sense of ownership', Creativity: 'creative thinking', Dependability: 'dependable engineer', Initiative: 'takes initiative' }[name] || name;
+    expect([name, names(phrase).includes(name)]).toEqual([name, true]);
+  });
 });
 
 test('confirms a sent message and clears the form', async () => {

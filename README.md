@@ -10,7 +10,7 @@ My experience, projects, skills, and education in one responsive React app.
 
 - **Job match.** A recruiter pastes a job description and sees which requirements I meet, each linked to the role, project, or degree that shows it. It uses Claude, and falls back to keyword matching in the browser.
 - **Skills linked to real work.** Each skill shows how many roles and projects used it. Select one to see which.
-- **Strengths with examples.** Soft skills such as communication and ownership, each linked to the work that shows it.
+- **Strengths with examples.** Soft skills such as communication and ownership, listed by name. Select one for an example from real work.
 - **Projects:** the main ones first, more behind a button, and a detail view for each one.
 - **Dark and light themes**, remembered between visits.
 - **Contact form** that reports whether the message was actually sent.

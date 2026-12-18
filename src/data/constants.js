@@ -330,6 +330,11 @@ export const strengths = [
         proof: "Tested a bank ledger by cutting it off at every byte, to prove that it recovers from a crash at any point.",
         evidence: ["bank-atm"],
       },
+      {
+        name: "Systems thinking",
+        proof: "Connected payment services with SAP, FIS, and outside payment providers, keeping data consistent across all of them.",
+        evidence: ["usaa"],
+      },
     ],
   },
   {
@@ -355,6 +360,11 @@ export const strengths = [
         proof: "Work with code reviews as part of weekly releases, and go back to rebuild my own early projects when I know a better way.",
         evidence: ["usaa", "matrix-calculator"],
       },
+      {
+        name: "Composure under pressure",
+        proof: "Resolved production incidents in systems that handle thousands of transactions per second.",
+        evidence: ["usaa"],
+      },
     ],
   },
   {
@@ -364,6 +374,11 @@ export const strengths = [
         name: "Communication",
         proof: "Connected technical and client-facing teams at a startup, and gave technical support to students, faculty, and staff.",
         evidence: ["abraham", "iu"],
+      },
+      {
+        name: "Written communication",
+        proof: "Improved support articles in the IU Knowledge Base, and wrote the installation and maintenance guides for an internship project.",
+        evidence: ["iu", "infosys"],
       },
       {
         name: "Teamwork",
@@ -376,9 +391,9 @@ export const strengths = [
         evidence: ["infosys", "visionaid"],
       },
       {
-        name: "Empathy",
-        proof: "Made a training platform work with keyboards and screen readers for students with visual impairments.",
-        evidence: ["visionaid"],
+        name: "Mentoring",
+        proof: "Led a group of interns, and trained people to use the platform we built.",
+        evidence: ["infosys"],
       },
     ],
   },
@@ -404,6 +419,11 @@ export const strengths = [
         name: "Initiative",
         proof: "Went beyond engineering at a startup to help recruit new clients and grow the business.",
         evidence: ["abraham"],
+      },
+      {
+        name: "Customer focus",
+        proof: "Turned client needs into working software at a startup, and made a training platform accessible to students with visual impairments.",
+        evidence: ["abraham", "visionaid"],
       },
     ],
   },
