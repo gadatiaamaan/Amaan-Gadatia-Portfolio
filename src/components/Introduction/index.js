@@ -1,63 +1,96 @@
-import React from 'react'
-import IntroductionBgAnimation from '../IntroductionBgAnimation'
-import { IntroductionContainer, IntroductionBg, IntroductionLeftContainer, Img, IntroductionRightContainer, IntroductionInnerContainer, TextLoop, Title, Span, SubTitle, MenuButton, MenuButtonContainer, StatusPill } from './IntroductionStyle'
-import IntroductionImg from '../../images/profile3.jpg'
-import Typewriter from 'typewriter-effect';
-import { Bio } from '../../data/constants';
+import React, { useEffect, useState } from 'react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import IntroductionBgAnimation from '../IntroductionBgAnimation';
+import { Bio, credentials, metrics } from '../../data/constants';
+import { ButtonLink, imageUrl, Logo } from '../common/ui';
+import { Container, Hero, Copy, Status, Name, Role, Cursor, Summary, Credentials, Actions, Portrait, Photo, Metrics } from './IntroductionStyle';
 
-// Functional component representing the introduction section of the portfolio
-const Introduction = () => {
-    return (
-        <div id="aboutme">
-            <IntroductionContainer>
-                <IntroductionBg>
-                    <IntroductionBgAnimation />
-                </IntroductionBg>
-                <IntroductionInnerContainer >
-                    <IntroductionLeftContainer id="Left">
-                        
-                        {/* Status Pill indicating availability */}
-                        <StatusPill>
-                            Available for new Software Engineering roles
-                        </StatusPill>
-                        
-                        {/* Displaying the title with the name from Bio data */}
-                        <Title>Hello, My Name is <br /> {Bio.name}</Title>
-                        {/* Using TextLoop for dynamic rendering of roles from Bio data */}
-                        <TextLoop>
-                            I am a
-                            <Span>
-                                <Typewriter
-                                    options={{
-                                        strings: Bio.roles,
-                                        autoStart: true,
-                                        loop: true,
-                                    }}
-                                />
-                            </Span>
-                        </TextLoop>
-                        {/* Displaying the description from Bio data */}
-                        <SubTitle>{Bio.description}</SubTitle>
-                            
-                        <MenuButtonContainer>
-                            {/* Creating a button to view the resume */}
-                            <MenuButton href={Bio.resume} target='display'>View My Resume</MenuButton>
-                            
-                            {/* NEW: Creating a button to route to LinkedIn */}
-                            <MenuButton href={Bio.linkedin} target='_blank'>Connect on LinkedIn</MenuButton>
+// Types and deletes each role in turn; shows only the first when motion is reduced
+const useTypedRole = (roles) => {
+  const [text, setText] = useState(roles[0]);
+  useEffect(() => {
+    if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let role = 0;
+    let length = roles[0].length;
+    let deleting = true;
+    let timer;
+    const step = () => {
+      length += deleting ? -1 : 1;
+      let delay = deleting ? 35 : 70;
+      if (deleting && length === 0) {
+        deleting = false;
+        role = (role + 1) % roles.length;
+      } else if (!deleting && length === roles[role].length) {
+        deleting = true;
+        delay = 2200;
+      }
+      setText(roles[role].slice(0, length));
+      timer = setTimeout(step, delay);
+    };
+    timer = setTimeout(step, 2800);
+    return () => clearTimeout(timer);
+  }, [roles]);
+  return text;
+};
 
-                            {/* Creating a button to contact with a link to the contact section */}                                    
-                            <MenuButton href='#contactme'>Contact Me Today!</MenuButton>
-                        </MenuButtonContainer>
-                    </IntroductionLeftContainer>
-                    <IntroductionRightContainer id="Right">
-                        {/* Displaying the introduction image */}
-                        <Img src={IntroductionImg} alt="introduction-image" />
-                    </IntroductionRightContainer>
-                </IntroductionInnerContainer>
-            </IntroductionContainer>
+const TypedRole = () => {
+  const text = useTypedRole(Bio.roles);
+  return (
+    <Role>
+      <span className="sr-only">{Bio.roles[0]}</span>
+      <span aria-hidden="true">{text}<Cursor /></span>
+    </Role>
+  );
+};
+
+const Introduction = () => (
+  <Container id="aboutme">
+    <Hero>
+      <Copy>
+        <Status>{Bio.status}</Status>
+        <Name>
+          {Bio.name}, {Bio.credential}
+        </Name>
+        <TypedRole />
+        <Summary>{Bio.description}</Summary>
+        <Credentials>
+          {credentials.map(({ id, img, title, detail }) => (
+            <li key={id}>
+              <a href={`#education-${id}`}>
+                <Logo src={imageUrl(img)} alt="" width="56" height="56" />
+                <span>
+                  <strong>{title}</strong>
+                  {detail}
+                </span>
+              </a>
+            </li>
+          ))}
+        </Credentials>
+        <Actions>
+          <ButtonLink $primary href={Bio.resume} target="_blank" rel="noreferrer">View my resume</ButtonLink>
+          <ButtonLink href="#match">Check job match</ButtonLink>
+          <ButtonLink href={Bio.linkedin} target="_blank" rel="noreferrer">
+            <FaLinkedin size={18} aria-hidden="true" /> LinkedIn
+          </ButtonLink>
+          <ButtonLink href={Bio.github} target="_blank" rel="noreferrer">
+            <FaGithub size={18} aria-hidden="true" /> GitHub
+          </ButtonLink>
+        </Actions>
+      </Copy>
+      <Portrait>
+        <IntroductionBgAnimation />
+        <Photo src={imageUrl('profile.webp')} alt="Amaan Gadatia" width="800" height="800" />
+      </Portrait>
+    </Hero>
+    <Metrics>
+      {metrics.map(({ value, label }) => (
+        <div key={value}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
         </div>
-    );
-}
+      ))}
+    </Metrics>
+  </Container>
+);
 
-export default Introduction; // Exporting the Introduction component
+export default Introduction;

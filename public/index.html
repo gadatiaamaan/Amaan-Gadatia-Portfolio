@@ -1,17 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <!-- Favicon for the website -->
-  <link rel="icon" href="%PUBLIC_URL%/profile3.jpg" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amaan Gadatia | Software Engineer</title>
+  <meta name="description" content="Software Engineer with a Master's in Computer Science (AI) from Georgia Tech. Java, Spring Boot, Kafka, and React systems at scale. See my experience, projects, and skills." />
+  <meta name="theme-color" content="#12111a" />
+  <link rel="canonical" href="https://amaangadatiaportfolio.netlify.app/" />
+  <link rel="icon" type="image/png" href="%PUBLIC_URL%/favicon.png" />
 
-  <!-- Title of the portfolio website -->
-  <title>Amaan Gadatia's Portfolio</title>
+  <!-- Link previews on LinkedIn, Slack, iMessage, and X -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://amaangadatiaportfolio.netlify.app/" />
+  <meta property="og:title" content="Amaan Gadatia | Software Engineer" />
+  <meta property="og:description" content="Java, Spring Boot, Kafka, and React systems at scale, plus AI work from Georgia Tech and Oxford." />
+  <meta property="og:image" content="https://amaangadatiaportfolio.netlify.app/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Amaan Gadatia",
+      "jobTitle": "Software Engineer",
+      "url": "https://amaangadatiaportfolio.netlify.app/",
+      "sameAs": ["https://www.linkedin.com/in/amaangadatia/", "https://github.com/gadatiaamaan"],
+      "alumniOf": ["Georgia Institute of Technology", "University of Oxford", "Purdue University"]
+    }
+  </script>
+  <!-- Apply the saved theme before first paint so the page doesn't flash -->
+  <script>
+    try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}
+  </script>
 </head>
 <body>
-  <!-- Displayed if JavaScript is disabled in the browser -->
-  <noscript>You need to enable JavaScript to run this app.</noscript>
-
-  <!-- Root container for the React application -->
+  <noscript>You need to enable JavaScript to view this portfolio.</noscript>
   <div id="root"></div>
 </body>
 </html>

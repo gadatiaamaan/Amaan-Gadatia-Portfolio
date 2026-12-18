@@ -1,46 +1,56 @@
-### Amaan Gadatia's Portfolio
+# Amaan Gadatia's Portfolio
 
-Welcome to my online portfolio, showcasing my work, skills, education, and achievements in the field of software engineering.
+My experience, projects, skills, and education in one responsive React app.
 
----
+**Live site:** https://amaangadatiaportfolio.netlify.app
 
-#### https://amaangadatiaportfolio.netlify.app
-___
-#### Introduction
+**The short version:** the [Overview](docs/OVERVIEW.md) covers what it does and how it's built, in two minutes.
 
-My portfolio is a React.js application designed to provide a comprehensive overview of my background, including my education, skills, projects, and contact information. It serves as a testament to my dedication to excellence and continuous growth in the dynamic world of technology.
+## Features
 
-#### Features
+- **Job match.** A recruiter pastes a job description and sees which requirements I meet, each linked to the role, project, or degree that shows it. It uses Claude, and falls back to keyword matching in the browser.
+- **Skills linked to real work.** Each skill shows how many roles and projects used it. Select one to see which.
+- **Projects** with a detail view for each one.
+- **Dark and light themes**, remembered between visits.
+- **Contact form** that reports whether the message was actually sent.
+- **Accessible:** works with a keyboard, screen readers, and reduced motion settings.
+- **Self-contained images:** logos and icons are stored in this repository, so they can't break when another site changes.
 
-- **About Me**: An overview of my background, skills, and experiences.
-- **Education**: Details about my educational journey and academic achievements.
-- **Projects**: A collection of my notable projects with descriptions, screenshots, and links.
-- **Skills**: A comprehensive list of my technical skills and proficiencies.
-- **Resume**: A convenient link to download my resume.
-- **Contact**: A form to send me messages or inquiries.
+## Built with
 
-#### Technologies Used
+React, Styled Components, React Icons, EmailJS, and the Claude API. Hosted on Netlify.
 
-- **React.js**: A JavaScript library for building user interfaces.
-- **HTML5 & CSS3**: Markup and styling languages for building web pages.
-- **JavaScript**: A programming language for adding interactivity to web applications.
-- **Style-Components**: A CSS framework for creating responsive and mobile-first designs.
-- **Git**: A version control system for tracking changes and collaborating on projects.
-- **GitHub Pages**: A platform for hosting and deploying web applications.
+## Run it locally
 
-#### Installation
+```bash
+git clone https://github.com/gadatiaamaan/Amaan-Gadatia-Portfolio.git
+cd Amaan-Gadatia-Portfolio
+npm install
+npm start
+```
 
-To run this portfolio locally, follow these steps:
+Then open http://localhost:3000. Run `npm test` and `npm run test:api` for the tests, and `npm run build` for a production build.
 
-1. Clone the repository: `git clone https://github.com/gadatiaamaan/Amaan-Gadatia-Portfolio.git`
-2. Navigate to the project directory: `cd Amaan-Gadatia-Portfolio`
-3. Install the dependencies: `npm install`
-4. Start the development server: `npm start`
-5. Open your browser and visit: [http://localhost:3000](http://localhost:3000)
+## Turn on the AI job match
 
-#### Usage
+The match runs in a Netlify Function, [`netlify/functions/match.mjs`](netlify/functions/match.mjs), so the API key never reaches the browser.
 
-After installing and running the project locally, you can navigate through the different sections of the portfolio using the navigation menu. Explore the **About Me** section to learn more about my background and skills. Discover my **Education** section to delve into my educational journey and academic achievements. Visit the **Projects** section to see detailed information about my projects, including descriptions and screenshots. Use the **Contact** section to send me a message or inquiry.
+1. Create an API key in the [Claude Console](https://platform.claude.com) and set a monthly spend limit there.
+2. In Netlify, add it as an environment variable named `ANTHROPIC_API_KEY`, then redeploy.
 
----
+Every claim must point to an entry in `src/data/constants.js`, and the function removes any that don't. Each visitor can run five checks every three minutes. Without a key, or under `npm start`, the page uses keyword matching.
 
+## Update the content
+
+Nearly everything on the page comes from [`src/data/constants.js`](src/data/constants.js).
+
+- **Add a skill:** put its logo in `public/icons` and set `icon` to the file name. Add `mono: true` if the logo is black. If it has no logo, use a `glyph` from `src/components/Skills/glyphs.js`.
+- **Add a role or project:** list its skills under `skills` or `tags`. The counts in the skills section update automatically. Use `alsoUses` to count a skill without showing a tag.
+- **Add an image:** put it in `public/images`. Set `illustration: true` on a project if the image isn't a real screenshot.
+- **Different names for the same skill**, such as "React.js" and "React", are matched in `src/data/evidence.js`.
+
+Page titles and link previews are in `public/index.html`.
+
+## Credits
+
+Technology logos come from [Devicon](https://devicon.dev) and [Simple Icons](https://simpleicons.org). Company, school, and product logos belong to their owners.

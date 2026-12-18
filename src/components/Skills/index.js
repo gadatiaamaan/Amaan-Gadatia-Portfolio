@@ -1,149 +1,111 @@
-// Import necessary dependencies
-import React from 'react';
-import styled from 'styled-components';
-import { skills } from '../../data/constants';
+import React, { useState } from 'react';
+import { Section, SectionIntro, SectionTitle } from '../common/ui';
+import { concepts, skills } from '../../data/constants';
+import { getEvidence, sortByEvidence } from '../../data/evidence';
+import { glyphs } from './glyphs';
+import { Group, GroupTitle, Tiles, Tile, Icon, Glyph, Count, Evidence, Concepts, Concept, ConceptList } from './SkillsStyle';
 
-// Styled components for styling the Skills component
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
-  align-items: center;
-`;
+const sorted = (groups) =>
+  groups.map((group) => ({ ...group, skills: sortByEvidence(group.skills) }));
+const toolGroups = sorted(skills);
+const conceptGroups = sorted(concepts);
 
-const Wrapper = styled.div`
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-direction: column;
-  width: 100%;
-  max-width: 1100px;
-  gap: 12px;
-  @media (max-width: 1284px) {
-    flex-direction: column;
+const SkillIcon = ({ skill }) => {
+  if (skill.icon) {
+    return (
+      <Icon
+        src={`${process.env.PUBLIC_URL}/icons/${skill.icon}`}
+        alt=""
+        width="28"
+        height="28"
+        loading="lazy"
+        className={skill.mono ? 'mono-logo' : undefined}
+      />
+    );
   }
-`;
+  const Shape = glyphs[skill.glyph];
+  return Shape ? <Glyph as={Shape} aria-hidden="true" /> : null;
+};
 
-export const Title = styled.div`
-  font-size: 42px;
-  text-align: center;
-  font-weight: 600;
-  margin-top: 20px;
-  color: ${({ theme }) => theme.text_primary};
-  @media (max-width: 1284px) {
-    margin-top: 12px;
-    font-size: 32px;
-  }
-`;
+// Lists the roles and projects that used the selected skill
+const EvidencePanel = ({ name, onOpenProject }) => (
+  <Evidence id="skill-evidence">
+    <p>Where I've used {name}:</p>
+    <ul>
+      {getEvidence(name).map(({ type, id, label, project }) => (
+        <li key={`${type}-${id}`}>
+          {type === 'experience' ? (
+            <a href={`#experience-${id}`}>{label}</a>
+          ) : (
+            <button type="button" onClick={() => onOpenProject(project)}>{label}</button>
+          )}
+        </li>
+      ))}
+    </ul>
+  </Evidence>
+);
 
-export const Desc = styled.div`
-  font-size: 18px;
-  text-align: center;
-  max-width: 600px;
-  color: ${({ theme }) => theme.text_secondary};
-  @media (max-width: 1284px) {
-    font-size: 16px;
-  }
-`;
+const Skills = ({ onOpenProject }) => {
+  const [selected, setSelected] = useState(null);
 
-const SkillsContainer = styled.div`
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: 30px;
-  gap: 30px;
-  justify-content: center;
-`;
+  const renderSkill = (skill) => {
+    const uses = getEvidence(skill.name).length;
+    const open = selected === skill.name;
+    const interactive = uses
+      ? {
+          as: 'button',
+          type: 'button',
+          'aria-expanded': open,
+          'aria-controls': open ? 'skill-evidence' : undefined,
+          onClick: () => setSelected(open ? null : skill.name),
+        }
+      : {};
+    return (
+      <li key={skill.name}>
+        <Tile $plain={!skill.icon && !skill.glyph} {...interactive}>
+          <SkillIcon skill={skill} />
+          <span>{skill.name}</span>
+          {uses > 0 && (
+            <Count>
+              {uses}
+              <span className="sr-only"> {uses === 1 ? 'use' : 'uses'}</span>
+            </Count>
+          )}
+        </Tile>
+      </li>
+    );
+  };
 
-const Skill = styled.div`
-  width: 100%;
-  max-width: ${({ isMiscSection }) => (isMiscSection ? '1030px' : '500px')};
-  background: ${({ theme }) => theme.card};
-  border: 0.1px solid #854CE6;
-  box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
-  border-radius: 16px;
-  padding: 18px 36px;
-  @media (max-width: 1284px) {
-    max-width: 650px;
-    padding: 10px 36px;
-  }
-`;
+  const renderEvidence = (group) =>
+    group.skills.some(({ name }) => name === selected) && (
+      <EvidencePanel name={selected} onOpenProject={onOpenProject} />
+    );
 
-const SkillTitle = styled.h2`
-  font-size: 28px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text_secondary};
-  margin-bottom: 20px;
-  text-align: center;
-`;
-
-const SkillList = styled.div`
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-`;
-
-const SkillItem = styled.div`
-  font-size: 16px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.text_primary + 80};
-  border: 1px solid ${({ theme }) => theme.text_primary + 80};
-  border-radius: 12px;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  @media (max-width: 1284px) {
-    font-size: 14px;
-    padding: 8px 12px;
-  }
-  @media (max-width: 1284px) {
-    font-size: 14px;
-    padding: 6px 12px;
-  }
-`;
-
-const SkillImage = styled.img`
-  width: 24px;
-  height: 24px;
-`;
-
-// Skills component to display technical skills
-const Skills = () => {
   return (
-    <Container>
-      <div id="skills"></div>
-      <Wrapper>
-        <Title>Skills</Title>
-        <Desc>
-          Here's a glimpse of the technical skills I've developed and continue to perfect along my journey.
-        </Desc>
-        <SkillsContainer>
-          {skills.map((skill) => (
-            <Skill
-              key={skill.title}
-              isMiscSection={skill.title === "Misc Technical Tools, Libraries, and Concepts"}
-            >
-              <SkillTitle>{skill.title}</SkillTitle>
-              <SkillList>
-                {skill.skills.map((item, index) => (
-                  <SkillItem key={index}>
-                    {item.image && <SkillImage src={item.image} />}
-                    {item.name}
-                  </SkillItem>
-                ))}
-              </SkillList>
-            </Skill>
-          ))}
-        </SkillsContainer>
-      </Wrapper>
-    </Container>
+    <Section id="skills">
+      <SectionTitle>Skills</SectionTitle>
+      <SectionIntro>
+        The number beside a skill is how many of my roles and projects used it. Select one to see where.
+      </SectionIntro>
+      {toolGroups.map((group) => (
+        <Group key={group.title}>
+          <GroupTitle>{group.title}</GroupTitle>
+          <div>
+            <Tiles>{group.skills.map(renderSkill)}</Tiles>
+            {renderEvidence(group)}
+          </div>
+        </Group>
+      ))}
+      <Concepts>
+        {conceptGroups.map((group) => (
+          <Concept key={group.title}>
+            <GroupTitle>{group.title}</GroupTitle>
+            <ConceptList>{group.skills.map(renderSkill)}</ConceptList>
+            {renderEvidence(group)}
+          </Concept>
+        ))}
+      </Concepts>
+    </Section>
   );
 };
 

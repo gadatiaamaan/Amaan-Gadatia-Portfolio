@@ -1,159 +1,104 @@
-import React from 'react';
+import React, { useState } from 'react';
 import styled from 'styled-components';
+import { imageUrl, Logo, Tag, TagList, TextButton } from '../common/ui';
 
-// Styled components for styling
-const Description = styled.div`
-    width: 100%;
-    font-size: 15px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_primary + 99};
-    margin-bottom: 10px;
-    @media only screen and (max-width: 768px) {
-        font-size: 12px;
-    }
+const ALWAYS_SHOWN = 3;
+
+const Card = styled.article`
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 32px;
+  padding: 32px 0;
+  border-top: 1px solid var(--border);
+  @media (max-width: 820px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 26px 0;
+  }
 `;
 
-const Span = styled.span`
-    overflow: hidden;
-    display: -webkit-box;
-    max-width: 100%;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    text-overflow: ellipsis;
-`;
-
-const Card = styled.div`
-    width: 650px;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-    padding: 12px 16px;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    transition: all 0.3s ease-in-out;
-    &:hover {
-        box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.2);
-        transform: translateY(-5px);
-    }
-    @media only screen and (max-width: 768px) {
-        padding: 10px;
-        gap: 8px;
-        width: 300px;
-    }
-    &:hover ${Span} {
-        overflow: visible;
-        -webkit-line-clamp: unset;
-    }
-    border: 0.1px solid #306EE8;
-    box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
+const When = styled.p`
+  padding-top: 4px;
+  color: var(--muted);
+  font-size: 15px;
 `;
 
 const Top = styled.div`
-    width: 100%;
-    display: flex;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
 `;
 
-const Image = styled.img`
-    height: 50px;
-    background-color: #000;
-    border-radius: 10px;
-    margin-top: 4px;
-    @media only screen and (max-width: 768px) {
-        height: 40px;
-    }
+const Role = styled.h3`
+  font-size: 22px;
+  font-weight: 700;
 `;
 
-const Body = styled.div`
-    width: 100%;
-    display: flex;
-    flex-direction: column;
+const Company = styled.p`
+  margin-top: 3px;
+  color: var(--accent);
+  font-weight: 500;
+  line-height: 1.35;
 `;
 
-const Role = styled.div`
-    font-size: 18px;
-    font-weight: 600;
-    color: ${({ theme }) => theme.text_primary + 99};
-    @media only screen and (max-width: 768px) {
-        font-size: 14px;
-    }
+const Highlights = styled.ul`
+  max-width: 74ch;
+  margin-top: 16px;
+  li {
+    position: relative;
+    padding-left: 20px;
+  }
+  li + li {
+    margin-top: 8px;
+  }
+  li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.7em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
 `;
 
-const Company = styled.div`
-    font-size: 14px;
-    font-weight: 500;
-    color: ${({ theme }) => theme.text_secondary + 99};
-    @media only screen and (max-width: 768px) {
-        font-size: 12px;
-    }
-`;
-
-const Date = styled.div`
-    font-size: 12px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_secondary + 80};
-    @media only screen and (max-width: 768px) {
-        font-size: 10px;
-    }
-`;
-
-const Skills = styled.div`
-    width: 100%;
-    display: flex;
-    gap: 12px;
-    margin-top: -10px;
-`;
-
-const ItemWrapper = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-`;
-
-const Skill = styled.div`
-    font-size: 15px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_primary + 99};
-    @media only screen and (max-width: 768px) {
-        font-size: 12px;
-    }
-`;
-
-// ExperienceCard functional component
 const ExperienceCard = ({ experience }) => {
-    return (
-        <Card>
-            <Top>
-                <Image src={experience.img} />
-                <Body>
-                    <Role>{experience.role}</Role>
-                    <Company>{experience.company}</Company>
-                    <Date>{experience.date}</Date>
-                </Body>
-            </Top>
-            <Description>
-                {experience?.desc && (
-                    <Span>{experience?.desc}</Span>
-                )}
-                {experience?.skills && (
-                    <>
-                        <br />
-                        <Skills>
-                            <b>Skills:</b>
-                            <ItemWrapper>
-                                {experience?.skills?.map((skill, index) => (
-                                    <Skill key={index}>• {skill}</Skill>
-                                ))}
-                            </ItemWrapper>
-                        </Skills>
-                    </>
-                )}
-            </Description>
-        </Card>
-    );
+  const [expanded, setExpanded] = useState(false);
+  const { id, img, role, company, date, highlights, skills } = experience;
+  const hidden = highlights.length - ALWAYS_SHOWN;
+  const shown = expanded ? highlights : highlights.slice(0, ALWAYS_SHOWN);
+
+  return (
+    <Card id={`experience-${id}`}>
+      <When>{date}</When>
+      <div>
+        <Top>
+          <Logo src={imageUrl(img)} alt="" width="56" height="56" loading="lazy" $padded={id === 'lilly'} />
+          <div>
+            <Role>{role}</Role>
+            <Company>{company}</Company>
+          </div>
+        </Top>
+        <Highlights>
+          {shown.map((text) => (
+            <li key={text}>{text}</li>
+          ))}
+        </Highlights>
+        {hidden > 0 && (
+          <TextButton type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+            {expanded ? 'Show less' : `Show ${hidden} more`}
+            <span className="sr-only"> about {company}</span>
+          </TextButton>
+        )}
+        <TagList style={{ marginTop: hidden > 0 ? 12 : 18 }} aria-label={`Skills used at ${company}`}>
+          {skills.map((skill) => (
+            <Tag key={skill}>{skill}</Tag>
+          ))}
+        </TagList>
+      </div>
+    </Card>
+  );
 };
 
 export default ExperienceCard;

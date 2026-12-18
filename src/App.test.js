@@ -1,0 +1,105 @@
+import fs from 'fs';
+import path from 'path';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import emailjs from '@emailjs/browser';
+import App from './App';
+import { concepts, education, experiences, projects, skills } from './data/constants';
+import { matchByKeyword } from './data/jobMatch';
+import { glyphs } from './components/Skills/glyphs';
+
+jest.mock('@emailjs/browser', () => ({ __esModule: true, default: { sendForm: jest.fn() } }));
+
+const fillAndSend = () => {
+  fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Test' } });
+  fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'test@example.com' } });
+  fireEvent.change(screen.getByLabelText('Subject'), { target: { value: 'Hi' } });
+  fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Hello' } });
+  fireEvent.click(screen.getByText('Send message'));
+};
+
+test('every tool has a logo file or a line icon', () => {
+  skills.flatMap((group) => group.skills).forEach(({ name, icon, glyph }) => {
+    const found = icon
+      ? fs.existsSync(path.join(process.cwd(), 'public/icons', icon))
+      : Boolean(glyphs[glyph]);
+    expect([name, found]).toEqual([name, true]);
+  });
+});
+
+test('no skill is listed twice', () => {
+  const names = [...skills, ...concepts].flatMap((group) => group.skills.map(({ name }) => name));
+  expect(names).toEqual([...new Set(names)]);
+});
+
+test('every image is stored in this project', () => {
+  const images = [...experiences, ...education].map(({ img }) => img);
+  projects.forEach(({ image, gallery = [] }) => images.push(image, ...gallery.map((item) => item.image)));
+  images.filter(Boolean).forEach((image) => {
+    expect([image, fs.existsSync(path.join(process.cwd(), 'public/images', image))]).toEqual([image, true]);
+  });
+});
+
+test('selecting a skill shows where it was used and opens the project', () => {
+  render(<App />);
+  fireEvent.click(screen.getByText('Flyway'));
+  const panel = screen.getByText("Where I've used Flyway:").parentElement;
+  fireEvent.click(within(panel).getByText('CareerTracker'));
+  const dialog = screen.getByRole('dialog');
+  expect(within(dialog).getByRole('link', { name: /View code/ })).toHaveAttribute('href', projects[0].github);
+  fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
+
+const checkMatch = (job) => {
+  fireEvent.change(screen.getByLabelText('Job description'), { target: { value: job } });
+  fireEvent.click(screen.getByText('Check the match'));
+};
+
+test('falls back to keywords when the AI match is unavailable', async () => {
+  global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 503 });
+  render(<App />);
+  checkMatch('We need a backend engineer with Java, Kafka, and Kubernetes experience for our team.');
+  expect(await screen.findByText('2 of 3 requirements found are a direct match')).toBeInTheDocument();
+  expect(screen.getByText(/quick keyword match/)).toBeInTheDocument();
+  expect(screen.getByText('Kubernetes')).toBeInTheDocument();
+});
+
+test('shows the AI match with links to its evidence', async () => {
+  global.fetch = jest.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      summary: 'Amaan is a strong fit.',
+      requirements: [{ requirement: 'Payments experience', status: 'match', evidence: ['usaa'], note: 'Two years at USAA.' }],
+    }),
+  });
+  render(<App />);
+  checkMatch('We need a backend engineer with payments experience for our growing platform team.');
+  expect(await screen.findByText('Amaan is a strong fit.')).toBeInTheDocument();
+  expect(screen.queryByText(/keyword match/)).not.toBeInTheDocument();
+  const item = screen.getByText('Payments experience').closest('li');
+  expect(within(item).getByText('USAA')).toHaveAttribute('href', '#experience-usaa');
+});
+
+test('keyword match ignores everyday words that look like skills', () => {
+  const names = (text) => matchByKeyword(text).requirements.map(({ requirement }) => requirement);
+  expect(names('Scrum master to render swift decisions. Health insurance and rest days.')).toEqual(['Agile / Scrum']);
+  expect(names('JavaScript')).toEqual(['JavaScript']);
+  expect(names('C++ and C#')).toEqual(['C++', 'C#']);
+  expect(names("Master's degree in Computer Science")).toEqual(['Computer science degree']);
+});
+
+test('confirms a sent message and clears the form', async () => {
+  emailjs.sendForm.mockResolvedValueOnce({});
+  render(<App />);
+  fillAndSend();
+  expect(await screen.findByText('Message sent. Thank you!')).toBeInTheDocument();
+  expect(screen.getByLabelText('Message')).toHaveValue('');
+});
+
+test('says so when a message fails, and keeps what was typed', async () => {
+  emailjs.sendForm.mockRejectedValueOnce(new Error('offline'));
+  render(<App />);
+  fillAndSend();
+  await waitFor(() => expect(screen.getByText(/wasn't sent/)).toBeInTheDocument());
+  expect(screen.getByLabelText('Message')).toHaveValue('Hello');
+});

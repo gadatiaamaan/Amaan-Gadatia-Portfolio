@@ -1,184 +1,169 @@
-import { CloseRounded } from '@mui/icons-material';
-import { Modal } from '@mui/material';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import styled from 'styled-components';
+import { FaGithub, FaTimes } from 'react-icons/fa';
+import { FiExternalLink } from 'react-icons/fi';
+import { ButtonLink, imageUrl, Tag, TagList } from '../common/ui';
 
-// Styled Components
-const Container = styled.div`
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-color: #000000a7;
-  display: flex;
-  align-items: top;
-  justify-content: center;
-  overflow-y: scroll;
-  transition: all 0.5s ease;
-`;
-
-const Wrapper = styled.div`
-  max-width: 800px;
-  width: 100%;
+// A native dialog handles focus, the Escape key, and the page behind it
+const Dialog = styled.dialog`
+  width: min(780px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  overflow-y: auto;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  margin: 50px 12px;
-  height: min-content;
-  background-color: ${({ theme }) => theme.card};
-  color: ${({ theme }) => theme.text_primary};
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-`;
-
-const Title = styled.div`
-  font-size: 28px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text_primary};
-  margin: 8px 6px 0px 6px;
-  @media only screen and (max-width: 1284px) {
-    font-size: 24px;
-    margin: 6px 6px 0px 6px;
+  background: var(--surface);
+  color: var(--text);
+  &::backdrop {
+    background: rgba(8, 7, 14, 0.75);
   }
 `;
 
-const Date = styled.div`
-  font-size: 16px;
-  margin: 2px 6px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.text_secondary};
-  @media only screen and (max-width: 1284px) {
-    font-size: 12px;
+const Media = styled.div`
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
   }
 `;
 
-const Desc = styled.div`
-  font-size: 16px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.text_primary};
-  margin: 8px 6px;
-  @media only screen and (max-width: 1284px) {
-    font-size: 14px;
-    margin: 6px 6px;
+const Close = styled.button`
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  &:hover {
+    border-color: var(--accent);
   }
 `;
 
-const Image = styled.img`
-  width: 100%;
-  height: 100%; /* Remove fixed height */
-  max-height: 400px; /* Set maximum height */
-  object-fit: cover;
-  border-radius: 12px;
-  margin-top: 30px;
-  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.3);
+const Body = styled.div`
+  padding: 28px;
+  /* Leaves room for the close button when there is no image above */
+  &:nth-child(2) {
+    padding-right: 72px;
+  }
+  @media (max-width: 600px) {
+    padding: 20px;
+  }
 `;
 
-const Tags = styled.div`
+const Title = styled.h2`
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 700;
+`;
+
+const Meta = styled.p`
+  margin: 6px 0 16px;
+  color: var(--muted);
+`;
+
+const Desc = styled.p`
+  margin: 18px 0 24px;
+`;
+
+const Gallery = styled.div`
+  display: grid;
+  gap: 20px;
+  margin-bottom: 24px;
+  img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  figcaption {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+`;
+
+const Links = styled.div`
   display: flex;
   flex-wrap: wrap;
-  margin: 8px 0px;
-  @media only screen and (max-width: 1284px) {
-    margin: 4px 0px;
+  align-items: center;
+  gap: 10px;
+`;
+
+const Note = styled.p`
+  color: var(--muted);
+  font-size: 15px;
+  ${Links} + & {
+    margin-top: 14px;
   }
 `;
 
-const Tag = styled.div`
-  font-size: 14px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.primary};
-  margin: 4px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  background-color: ${({ theme }) => theme.primary + 20};
-  @media only screen and (max-width: 1284px) {
-    font-size: 12px;
-  }
-`;
+const ProjectDetails = ({ project, onClose }) => {
+  const dialog = useRef();
 
-const ButtonGroup = styled.div`
-  display: flex;
-  justify-content: flex-end;
-  margin: 12px 0px;
-  gap: 12px;
-`;
-
-const Button = styled.a`
-  width: 100%;
-  text-align: center;
-  font-size: 16px;
-  font-weight: 600;
-  color: ${({ theme }) => theme.text_primary};
-  padding: 12px 16px;
-  border-radius: 8px;
-  background-color: ${({ theme }) => theme.primary};
-
-  ${({ dull, theme }) =>
-    dull &&
-    `
-        background-color: ${theme.bgLight};
-        color: ${theme.text_secondary};
-        &:hover {
-            background-color: ${theme.bg + 99};
-        }
-    `}
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.5s ease;
-  &:hover {
-    background-color: ${({ theme }) => theme.primary + 99};
-  }
-  @media only screen and (max-width: 1284px) {
-    font-size: 12px;
-  }
-`;
-
-// Main Component
-const index = ({ openModal, setOpenModal }) => {
-  const project = openModal?.project;
+  useEffect(() => {
+    const element = dialog.current;
+    if (!element.open) element.showModal();
+  }, []);
 
   return (
-    <Modal open={true} onClose={() => setOpenModal({ state: false, project: null })}>
-      <Container>
-        <Wrapper>
-          <CloseRounded
-            style={{
-              position: 'absolute',
-              top: '10px',
-              right: '20px',
-              cursor: 'pointer',
-            }}
-            onClick={() => setOpenModal({ state: false, project: null })}
-          />
-          <Image src={project?.image} />
-          <Title>{project?.title}</Title>
-          <Date>{project.date}</Date>
-          <Tags>
-            {project?.tags.map((tag, index) => (
-              <Tag key={index}>{tag}</Tag>
+    <Dialog
+      ref={dialog}
+      aria-labelledby="project-title"
+      onClose={onClose}
+      onClick={(event) => event.target === dialog.current && dialog.current.close()}
+    >
+      {project.image && (
+        <Media>
+          <img src={imageUrl(project.image)} alt="" />
+        </Media>
+      )}
+      <Close type="button" aria-label="Close" onClick={() => dialog.current.close()}>
+        <FaTimes size={18} />
+      </Close>
+      <Body>
+        <Title id="project-title">{project.title}</Title>
+        <Meta>{project.category}, {project.date}</Meta>
+        <TagList>
+          {project.tags.map((tag) => (
+            <Tag key={tag}>{tag}</Tag>
+          ))}
+        </TagList>
+        <Desc>{project.description}</Desc>
+        {project.gallery && (
+          <Gallery>
+            {project.gallery.map(({ image, caption }) => (
+              <figure key={image}>
+                <img src={imageUrl(image)} alt="" loading="lazy" width="1400" height="787" />
+                <figcaption>{caption}</figcaption>
+              </figure>
             ))}
-          </Tags>
-          <Desc>{project?.description}</Desc>
-          <ButtonGroup style={{ justifyContent: 'center', marginTop: '20px' }}>
-            {project?.github ? (
-              <Button dull href={project.github} target='new'>
-                View Code
-              </Button>
-            ) : (
-              <div style={{ textAlign: 'center' }}>
-                <Desc>*Due to company/school regulations, the source code for this project is not publicly available.*</Desc>
-              </div>
-            )}
-            {project?.webapp && (
-              <Button href={project?.webapp} target='new'>
-                View Live Application
-              </Button>
-            )}
-          </ButtonGroup>
-        </Wrapper>
-      </Container>
-    </Modal>
+          </Gallery>
+        )}
+        <Links>
+          {project.webapp && (
+            <ButtonLink $primary href={project.webapp} target="_blank" rel="noreferrer">
+              <FiExternalLink size={18} aria-hidden="true" /> View live application
+            </ButtonLink>
+          )}
+          {project.github ? (
+            <ButtonLink href={project.github} target="_blank" rel="noreferrer">
+              <FaGithub size={18} aria-hidden="true" /> View code
+            </ButtonLink>
+          ) : (
+            <Note>Source code is private due to company or school policy.</Note>
+          )}
+        </Links>
+        {project.illustration && <Note>The image is an illustration, not a screenshot.</Note>}
+      </Body>
+    </Dialog>
   );
 };
 
-export default index;
+export default ProjectDetails;

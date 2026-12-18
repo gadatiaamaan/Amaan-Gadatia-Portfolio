@@ -1,193 +1,136 @@
-import React from "react";
-import styled from "styled-components";
-import { useRef } from "react";
-import emailjs from "@emailjs/browser";
-import { Snackbar } from "@mui/material";
+import React, { useRef, useState } from 'react';
+import styled from 'styled-components';
+import emailjs from '@emailjs/browser';
+import { Bio } from '../../data/constants';
+import { Button, Section, SectionTitle } from '../common/ui';
 
-// Styled Components
-const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  z-index: 1;
-  align-items: center;
-  @media (max-width: 960px) {
-    padding: 0px;
+const Layout = styled(Section)`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 56px;
+  align-items: start;
+  @media (max-width: 820px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
 `;
 
-const Wrapper = styled.div`
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-direction: column;
-  width: 100%;
-  max-width: 1350px;
-  padding: 0px 0px 80px 0px;
-  gap: 12px;
-  @media (max-width: 960px) {
-    flex-direction: column;
+const Intro = styled.p`
+  max-width: 44ch;
+  margin-top: 12px;
+  color: var(--muted);
+  a {
+    color: var(--accent);
+    text-underline-offset: 4px;
+  }
+  & + & {
+    margin-top: 10px;
   }
 `;
 
-const Title = styled.div`
-  font-size: 42px;
-  text-align: center;
-  font-weight: 600;
-  margin-top: 20px;
-  color: ${({ theme }) => theme.text_primary};
-  @media (max-width: 1284px) {
-    margin-top: 12px;
-    font-size: 32px;
-  }
-`;
-
-const Desc = styled.div`
-  font-size: 18px;
-  text-align: center;
-  max-width: 600px;
-  color: ${({ theme }) => theme.text_secondary};
-  @media (max-width: 1284px) {
-    margin-top: 12px;
-    font-size: 16px;
-  }
-`;
-
-const ContactForm = styled.form`
-  width: 95%;
-  max-width: 600px;
-  display: flex;
-  flex-direction: column;
-  background-color: ${({ theme }) => theme.card};
-  padding: 32px;
+const Form = styled.form`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
-  margin-top: 28px;
-  gap: 12px;
-`;
-
-const ContactTitle = styled.div`
-  font-size: 22px;
-  margin-bottom: 6px;
-  font-weight: 600;
-  text-align: center;
-  color: ${({ theme }) => theme.text_primary};
-`;
-
-const ContactInput = styled.input`
-  flex: 1;
-  background-color: transparent;
-  border: 1px solid ${({ theme }) => theme.text_secondary};
-  outline: none;
-  font-size: 18px;
-  color: ${({ theme }) => theme.text_primary};
-  border-radius: 12px;
-  padding: 12px 16px;
-  &:focus {
-    border: 1px solid ${({ theme }) => theme.primary};
+  background: var(--surface);
+  @media (max-width: 560px) {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px;
   }
 `;
 
-const ContactInputMessage = styled.textarea`
-  flex: 1;
-  background-color: transparent;
-  border: 1px solid ${({ theme }) => theme.text_secondary};
-  outline: none;
-  font-size: 18px;
-  color: ${({ theme }) => theme.text_primary};
-  border-radius: 12px;
-  padding: 12px 16px;
-  &:focus {
-    border: 1px solid ${({ theme }) => theme.primary};
+const Field = styled.label`
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  grid-column: ${({ $wide }) => ($wide ? '1 / -1' : 'auto')};
+  small {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+  }
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--bg);
+    font-size: 16px;
+    font-weight: 400;
+  }
+  textarea {
+    min-height: 140px;
+    resize: vertical;
   }
 `;
 
-const ContactButton = styled.input`
-  width: 100%;
-  text-decoration: none;
-  text-align: center;
-  background: hsla(271, 100%, 50%, 1);
-  background: linear-gradient(
-    225deg,
-    hsla(271, 100%, 50%, 1) 0%,
-    hsla(294, 100%, 50%, 1) 100%
-  );
-  background: -moz-linear-gradient(
-    225deg,
-    hsla(271, 100%, 50%, 1) 0%,
-    hsla(294, 100%, 50%, 1) 100%
-  );
-  background: -webkit-linear-gradient(
-    225deg,
-    hsla(271, 100%, 50%, 1) 0%,
-    hsla(294, 100%, 50%, 1) 100%
-  );
-  padding: 13px 16px;
-  margin-top: 2px;
-  border-radius: 12px;
-  border: none;
-  color: ${({ theme }) => theme.text_primary};
-  font-size: 18px;
-  font-weight: 600;
-  cursor: pointer;
-
+const Submit = styled.div`
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
 `;
 
-// Contact Component
+const Result = styled.p`
+  flex: 1 1 240px;
+  color: ${({ $failed }) => ($failed ? 'var(--bad)' : 'var(--good)')};
+  font-weight: 500;
+  line-height: 1.4;
+`;
+
 const Contact = () => {
-  // Hooks
-  const [open, setOpen] = React.useState(false);
+  // idle, sending, sent, or failed
+  const [status, setStatus] = useState('idle');
   const form = useRef();
 
-  const sendEmail = (e) => {
-
-    setOpen(true);
-    e.preventDefault();
-
-    emailjs
-      .sendForm(
-        'service_ytd8xw7',
-        'template_v2474xi',
-        form.current, '2IRsilF-WjGz_Wj5K',
-      )
-      .then(
-        () => {
-          console.log('SUCCESS!');
-          form.current.reset(); // Clear the form
-        },
-        (error) => {
-          console.log('FAILED...', error.text);
-        },
-      );
+  const sendEmail = async (event) => {
+    event.preventDefault();
+    if (status === 'sending') return;
+    setStatus('sending');
+    try {
+      await emailjs.sendForm('service_ytd8xw7', 'template_v2474xi', form.current, '2IRsilF-WjGz_Wj5K');
+      form.current.reset();
+      setStatus('sent');
+    } catch (error) {
+      setStatus('failed');
+    }
   };
 
   return (
-    <Container id="contactme">
-      <Wrapper>
-        <Title>Contact Me</Title>
-        <Desc>
-          Feel free to contact me with any inquiries or potential opportunities and I will get back to you as soon as possible!
-        </Desc>
-        <ContactForm ref={form} onSubmit={sendEmail}>
-          <ContactTitle>Email Me Today! 🚀</ContactTitle>
-          <ContactInput placeholder="Subject" name="subject" required /> 
-          <ContactInput placeholder="Name" name="user_name" required />
-          <ContactInput placeholder="Email" name="user_email" type="email" required />
-          <ContactInput placeholder="Phone Number" name="user_number" />
-          <ContactInputMessage placeholder="Message" rows="6" name="message" required />
-          <ContactButton type="submit" value="Send" />
-        </ContactForm>
-        <Snackbar
-          open={open}
-          autoHideDuration={6000}
-          onClose={() => setOpen(false)}
-          message="Your message has been sent!"
-          severity="success"
-        />
-      </Wrapper>
-    </Container>
+    <Layout id="contactme">
+      <div>
+        <SectionTitle>Contact me</SectionTitle>
+        <Intro>
+          Have a role, a project, or a question? Send me a message and I'll get back to you as soon as possible.
+        </Intro>
+        <Intro>
+          You can also reach me on <a href={Bio.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>.
+        </Intro>
+      </div>
+      <Form ref={form} onSubmit={sendEmail}>
+        <Field>Name<input name="user_name" autoComplete="name" required /></Field>
+        <Field>Email<input name="user_email" type="email" autoComplete="email" required /></Field>
+        <Field>Subject<input name="subject" required /></Field>
+        <Field>Phone <small>(optional)</small><input name="user_number" type="tel" autoComplete="tel" /></Field>
+        <Field $wide>Message<textarea name="message" required /></Field>
+        <Submit>
+          <Button $primary type="submit" disabled={status === 'sending'}>
+            {status === 'sending' ? 'Sending…' : 'Send message'}
+          </Button>
+          <Result role="status" $failed={status === 'failed'}>
+            {status === 'sent' && 'Message sent. Thank you!'}
+            {status === 'failed' && "Your message wasn't sent. Try again, or message me on LinkedIn."}
+          </Result>
+        </Submit>
+      </Form>
+    </Layout>
   );
 };
 

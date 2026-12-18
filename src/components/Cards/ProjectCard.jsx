@@ -1,155 +1,142 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
+import { imageUrl, Tag, TagList } from '../common/ui';
 
-// Styled button component for projects
-const Button = styled.button`
-    display: none;
+const Card = styled.article`
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  transition: border-color 0.15s;
+  &:hover {
+    border-color: var(--accent);
+  }
+  ${({ $featured }) =>
+    $featured &&
+    css`
+      grid-column: 1 / -1;
+      @media (min-width: 900px) {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: center;
+      }
+    `}
+`;
+
+const Media = styled.div`
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  img {
     width: 100%;
-    padding: 10px;
-    background-color: ${({ theme }) => theme.white};
-    color: ${({ theme }) => theme.text_black};
-    font-size: 14px;
-    font-weight: 700;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.8s ease-in-out;
-    // Additional button styling
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  ${({ $featured }) =>
+    $featured &&
+    css`
+      @media (min-width: 900px) {
+        aspect-ratio: auto;
+        height: 100%;
+        min-height: 380px;
+        img {
+          object-position: left top;
+        }
+      }
+    `}
 `;
 
-// Styled container for each project card
-const Card = styled.div`
-    width: 330px;
-    height: 490px;
-    background-color: ${({ theme }) => theme.card};
-    cursor: pointer;
-    border-radius: 10px;
-    box-shadow: 0 0 12px 4px rgba(0,0,0,0.4);
-    overflow: hidden;
-    padding: 26px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    transition: all 0.5s ease-in-out;
-    &:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 0 50px 4px rgba(0,0,0,0.6);
-        filter: brightness(1.1);
-    }
-    &:hover ${Button} {
-        display: block;
-    }
-    // Additional card styling
+const Body = styled.div`
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: ${({ $featured }) => ($featured ? '30px' : '20px')};
+  @media (max-width: 600px) {
+    padding: 20px;
+  }
 `;
 
-// Styled image inside the card
-const Image = styled.img`
-    width: 100%;
-    height: auto; /* Remove fixed height */
-    max-height: 170px; /* Set maximum height */
-    background-color: ${({ theme }) => theme.white};
-    border-radius: 10px;
-    box-shadow: 0 0 16px 2px rgba(0,0,0,0.3);
-    // Additional image styling
+const Meta = styled.p`
+  color: var(--muted);
+  font-size: 15px;
 `;
 
-// Styled container for project tags
-const Tags = styled.div`
-    width: 100%;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 4px;
-    // Additional tags container styling
+const Title = styled.h3`
+  margin-top: 4px;
+  font-size: ${({ $featured }) => ($featured ? 'clamp(22px, 3vw, 28px)' : '20px')};
+  font-weight: 700;
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+  /* Makes the whole card clickable while keeping one real button */
+  button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+  }
+  button:focus-visible {
+    outline: none;
+  }
+  button:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
 `;
 
-// Styled tag for individual project tags
-const Tag = styled.span`
-    font-size: 12px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.primary};
-    background-color: ${({ theme }) => theme.primary + 15};
-    padding: 2px 8px;
-    border-radius: 10px;
-    // Additional tag styling
+const Summary = styled.p`
+  margin: 8px 0 16px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.5;
 `;
 
-// Styled container for project details
-const Details = styled.div`
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 0px;
-    padding: 0px 2px;
-    // Additional details container styling
+const Highlights = styled.ul`
+  margin-bottom: 18px;
+  font-size: 16px;
+  line-height: 1.45;
+  li {
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+  }
 `;
 
-// Styled title for the project
-const Title = styled.div`
-    font-size: 20px;
-    font-weight: 600;
-    color: ${({ theme }) => theme.text_secondary};
-    overflow: hidden;
-    display: -webkit-box;
-    max-width: 100%;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    // Additional title styling
-`;
-
-// Styled date for the project
-const Date = styled.div`
-    font-size: 12px;
-    margin-left: 2px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_secondary + 80};
-    @media only screen and (max-width: 768px){
-        font-size: 10px;
-    }
-    // Additional date styling
-`;
-
-// Styled description for the project
-const Description = styled.div`
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_secondary + 99};
-    overflow: hidden;
-    margin-top: 8px;
-    display: -webkit-box;
-    max-width: 100%;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    text-overflow: ellipsis;
-    // Additional description styling
-`;
-
-// Functional component for rendering each project card
-const ProjectCard = ({ project, setOpenModal }) => {
-    return (
-        // Clickable card to open project modal
-        <Card onClick={() => setOpenModal({ state: true, project: project })}>
-            {/* Project image */}
-            <Image src={project.image} />
-            {/* Project tags */}
-            <Tags>
-                {project.tags?.map((tag, index) => (
-                    <Tag>{tag}</Tag>
-                ))}
-            </Tags>
-            {/* Project details */}
-            <Details>
-                {/* Project title */}
-                <Title>{project.title}</Title>
-                {/* Project date */}
-                <Date>{project.date}</Date>
-                {/* Project description */}
-                <Description>{project.description}</Description>
-            </Details>
-        </Card>
-    );
+const ProjectCard = ({ project, featured, onOpen }) => {
+  const tags = project.tags.slice(0, featured ? 7 : 4);
+  return (
+    <Card $featured={featured}>
+      <Media $featured={featured}>
+        <img src={imageUrl(project.image)} alt="" loading="lazy" width="1200" height="675" />
+      </Media>
+      <Body $featured={featured}>
+        <Meta>{project.category}, {project.date}</Meta>
+        <Title $featured={featured}>
+          <button type="button" onClick={() => onOpen(project)}>{project.title}</button>
+        </Title>
+        <Summary>{project.summary}</Summary>
+        {featured && project.highlights && (
+          <Highlights>
+            {project.highlights.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </Highlights>
+        )}
+        <TagList style={{ marginTop: 'auto' }}>
+          {tags.map((tag) => (
+            <Tag key={tag}>{tag}</Tag>
+          ))}
+        </TagList>
+      </Body>
+    </Card>
+  );
 };
 
 export default ProjectCard;

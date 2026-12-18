@@ -1,120 +1,47 @@
+import React from 'react';
 import styled from 'styled-components';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import { Bio } from '../../data/constants';
+import { sections } from '../../data/sections';
 
-// Container for the entire footer section
-const FooterContainer = styled.div`
-  width: 100%;
-  padding: 2rem 0;
+const Wrapper = styled.footer`
+  max-width: 1160px;
+  margin: 88px auto 0;
+  padding: 28px 24px 40px;
+  border-top: 1px solid var(--border);
   display: flex;
-  justify-content: center;
-  // Background gradient commented out for clarity
-  // background: linear-gradient(100.26deg, rgba(0, 102, 255, 0.05) 42.33%, rgba(150, 0, 225, 0.05) 127.07%);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 32px;
+  color: var(--muted);
+  font-size: 15px;
 `;
 
-// Wrapper for the footer content with max width and styling
-const FooterWrapper = styled.footer`
-  width: 100%;
-  max-width: 1200px;
+const Links = styled.nav`
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  align-items: center;
-  padding: 1rem;
-  color: ${({ theme }) => theme.text_primary};
-`;
-
-// Logo styling
-const Logo = styled.h1`
-  font-weight: 600;
-  font-size: 20px;
-  color: ${({ theme }) => theme.primary};
-`;
-
-// Navigation styling
-const Nav = styled.nav`
-  width: 100%;
-  max-width: 800px;
-  margin-top: 0.5rem;
-  display: flex;
-  flex-direction: row;
-  gap: 2rem;
-  justify-content: center;
-  @media (max-width: 768px) {
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
-    text-align: center;
-    font-size: 12px;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  a {
+    padding: 4px 0;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 `;
 
-// Navigation links styling
-const NavLink = styled.a`
-  color: ${({ theme }) => theme.text_primary};
-  text-decoration: none;
-  font-size: 1.2rem;
-  transition: color 0.2s ease-in-out;
-  &:hover {
-    color: ${({ theme }) => theme.primary};
-  }
-  @media (max-width: 768px) {
-    font-size: 1rem;
-  }
-`;
-
-// Social media icons container styling
-const SocialMediaIcons = styled.div`
-  display: flex;
-  margin-top: 1rem;
-`;
-
-// Individual social media icon styling
-const SocialMediaIcon = styled.a`
-  display: inline-block;
-  margin: 0 1rem;
-  font-size: 1.5rem;
-  color: ${({ theme }) => theme.text_primary};
-  transition: color 0.2s ease-in-out;
-  &:hover {
-    color: ${({ theme }) => theme.primary};
-  }
-`;
-
-// Copyright text styling
-const Copyright = styled.p`
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.soft2};
-  text-align: center;
-`;
-
-// Footer component function
-function Footer() {
-  return (
-    <FooterContainer>
-      <FooterWrapper>
-        <Logo>Amaan Gadatia</Logo>
-        <Nav>
-          {/* Navigation links */}
-          <NavLink href="#aboutme">About Me</NavLink>
-          <NavLink href="#experience">Experience</NavLink>
-          <NavLink href="#education">Education</NavLink>
-          <NavLink href="#skills">Skills</NavLink>  
-          <NavLink href="#projects">Projects</NavLink>
-          <NavLink href="#contactme">Contact Me</NavLink>
-        </Nav>
-        {/* Social media icons */}
-        <SocialMediaIcons>
-          <SocialMediaIcon href={Bio.linkedin} target="display"><LinkedInIcon /></SocialMediaIcon>
-        </SocialMediaIcons>
-        {/* Copyright text */}
-        <Copyright>
-          &copy; 2026 Amaan Gadatia. All rights reserved.
-        </Copyright>
-      </FooterWrapper>
-    </FooterContainer>
-  );
-}
+const Footer = () => (
+  <Wrapper>
+    <p>&copy; {new Date().getFullYear()} {Bio.name}</p>
+    <Links aria-label="Footer">
+      {sections.map(({ id, label }) => (
+        <a key={id} href={`#${id}`}>{label}</a>
+      ))}
+      <a href={Bio.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href={Bio.github} target="_blank" rel="noreferrer">GitHub</a>
+    </Links>
+  </Wrapper>
+);
 
 export default Footer;

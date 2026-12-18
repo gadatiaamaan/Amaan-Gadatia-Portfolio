@@ -1,8 +1,15 @@
-// Import the styled-components library for creating styled components
 import styled from 'styled-components';
 
-// Create a styled div component named 'Div' with specific width and height
+// Centers the animated lines behind the portrait
 export const Div = styled.div`
-    width: 600px; // Set the width of the div to 600 pixels
-    height: 500px; // Set the height of the div to 500 pixels
+  position: absolute;
+  inset: -22%;
+  pointer-events: none;
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+  @media (max-width: 760px), (prefers-reduced-motion: reduce) {
+    display: none;
+  }
 `;

@@ -1,104 +1,80 @@
-import React from 'react';
-import { 
-  Nav, NavLink, NavbarContainer, Span, NavLogo, NavItems, 
-  LinkedInButton, ButtonContainer, DarkModeButton, MobileIcon, MobileMenu, MobileLink, Toggle, StyledLink
-} from './NavbarStyled'; // Import styled components
-import { DiCssdeck } from 'react-icons/di';
-import { FaBars } from 'react-icons/fa';
+import React, { useEffect, useState } from 'react';
+import { FaBars, FaTimes } from 'react-icons/fa';
+import { HiMoon, HiSun } from 'react-icons/hi';
 import { Bio } from '../../data/constants';
-import { CgSun } from "react-icons/cg";
-import { HiMoon } from "react-icons/hi";
-import { themes } from '../../utils/Themes';
+import { sections } from '../../data/sections';
+import { Header, Bar, Brand, Links, NavLink, IconButton, Actions, ResumeLink, MenuButton } from './NavbarStyled';
 
+// Highlights the nav link for the section currently on screen
+const useActiveSection = () => {
+  const [active, setActive] = useState('');
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return undefined;
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        }),
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    ['aboutme', ...sections.map(({ id }) => id)].forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
+    });
+    return () => observer.disconnect();
+  }, []);
+  return active;
+};
 
-// Navbar component
-function Navbar(props) {
+function Navbar() {
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme || 'dark');
+  const [isOpen, setIsOpen] = useState(false);
+  const active = useActiveSection();
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
 
-  // State for dark mode
-  function changeTheme() {
-    if (props.theme === "light") {
-      props.setTheme("dark");
-    } 
-    else {
-      props.setTheme("light");
+  const changeTheme = () => {
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      localStorage.setItem('theme', nextTheme);
+    } catch (error) {
+      // Storage can be blocked; the theme still changes for this visit
     }
+    setTheme(nextTheme);
   };
 
-  const StyledIcon = props.theme === 
-    "light" ? <HiMoon size={25} 
-      style={{ padding: '1px', marginTop: '2px' }} 
-    /> : <CgSun size={25} 
-      style={{ padding: '1px', marginTop: '2px' }} />;
-
-  const [isOpen, setIsOpen] = React.useState(false); // State for mobile menu
   return (
-    <Nav>
-      {/* Navigation container */}
-      <NavbarContainer>
-        {/* Logo with a link to the home page */}
-        <NavLogo to='/'>
-          {/* Styled Link with logo and title */}
-          <StyledLink>
-            <DiCssdeck size="3rem" /> <Span>Gadatia Portfolio</Span>
-          </StyledLink>
-
-        </NavLogo>
-        
-        {/* Mobile menu icon */}
-        <MobileIcon>
-          <FaBars onClick={() => setIsOpen(!isOpen)} />
-        </MobileIcon>
-        
-        {/* Navigation items for larger screens */}
-        <NavItems>
-          <NavLink href="#aboutme">About Me</NavLink>
-          <NavLink href='#experience'>Experience</NavLink>
-          <NavLink href='#education'>Education</NavLink>
-          <NavLink href='#skills'>Skills</NavLink>
-          <NavLink href='#projects'>Projects</NavLink>
-          <NavLink href='#contactme'>Contact Me</NavLink>
-        </NavItems>
-        {/* Light/Dark Mode button */}
-        <DarkModeButton onClick={changeTheme}>
-          {StyledIcon}
-        </DarkModeButton>
-        {/* Button container for LinkedIn profile */}
-        <ButtonContainer>
-          <LinkedInButton href={Bio.linkedin} target="_blank">LinkedIn Profile</LinkedInButton>
-        </ButtonContainer>
-        
-        {/* Mobile menu - Displayed when the mobile icon is clicked */}
-        {isOpen && (
-          <MobileMenu isOpen={isOpen}>
-            {/* Mobile navigation links */}
-            <MobileLink href="#aboutme" onClick={() => setIsOpen(!isOpen)}>About Me</MobileLink>
-            <MobileLink href='#experience' onClick={() => setIsOpen(!isOpen)}>Experience</MobileLink>
-            <MobileLink href='#education' onClick={() => setIsOpen(!isOpen)}>Education</MobileLink>
-            <MobileLink href='#skills' onClick={() => setIsOpen(!isOpen)}>Skills</MobileLink>
-            <MobileLink href='#projects' onClick={() => setIsOpen(!isOpen)}>Projects</MobileLink>
-            <MobileLink href='#contactme' onClick={() => setIsOpen(!isOpen)}>Contact Me</MobileLink>
-            
-            {/* Light/Dark Mode button for mobile */}
-            <Toggle onClick={changeTheme}>
-              {StyledIcon}
-            </Toggle>
-            {/* LinkedIn profile button for mobile */}
-            <LinkedInButton 
-              style={{ 
-                padding: '10px 16px',
-                background: `${themes.primary}`, 
-                width: 'max-content',
-                color: `${themes.primary}`,
-              }} 
-              href={Bio.linkedin} 
-              target="_blank"
+    <Header onKeyDown={(event) => event.key === 'Escape' && setIsOpen(false)}>
+      <Bar>
+        <Brand href="#aboutme" onClick={() => setIsOpen(false)}>Amaan Gadatia</Brand>
+        <Links id="site-nav" aria-label="Main" $open={isOpen}>
+          {sections.map(({ id, label }) => (
+            <NavLink
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? 'true' : undefined}
+              onClick={() => setIsOpen(false)}
             >
-              LinkedIn Profile
-            </LinkedInButton>
-          </MobileMenu>
-        )}
-      </NavbarContainer>
-    </Nav>
+              {label}
+            </NavLink>
+          ))}
+        </Links>
+        <Actions>
+          <IconButton type="button" onClick={changeTheme} aria-label={`Switch to ${nextTheme} theme`}>
+            {theme === 'dark' ? <HiSun size={20} /> : <HiMoon size={20} />}
+          </IconButton>
+          <ResumeLink href={Bio.resume} target="_blank" rel="noreferrer">Resume</ResumeLink>
+          <MenuButton
+            type="button"
+            aria-label="Menu"
+            aria-expanded={isOpen}
+            aria-controls="site-nav"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <FaTimes size={18} /> : <FaBars size={18} />}
+          </MenuButton>
+        </Actions>
+      </Bar>
+    </Header>
   );
 }
 

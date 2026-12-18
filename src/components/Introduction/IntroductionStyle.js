@@ -1,283 +1,171 @@
-// Import styled-components library and keyframes for animation
-import styled, { keyframes } from "styled-components";
+import styled, { keyframes } from 'styled-components';
 
-// --- ADD THESE NEW BLOCKS FOR THE STATUS PILL ---
-const pulse = keyframes`
-  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-  70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+export const Container = styled.section`
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 64px 24px 0;
+  @media (max-width: 700px) {
+    padding: 32px 18px 0;
+  }
 `;
 
-export const StatusPill = styled.div`
-  display: inline-flex;
+export const Hero = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: center;
+  gap: 64px;
+  @media (max-width: 960px) {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 32px;
+  }
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+`;
+
+export const Copy = styled.div`
+  min-width: 0;
+`;
+
+export const Status = styled.p`
+  display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 16px;
-  border-radius: 50px;
-  background-color: ${({ theme }) => theme.primary + '15'}; 
-  border: 1px solid ${({ theme }) => theme.primary + '30'};
-  color: ${({ theme }) => theme.text_primary};
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 20px;
-  width: fit-content;
-  
+  font-size: 16px;
+  font-weight: 500;
   &::before {
     content: '';
-    display: block;
+    flex: none;
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background-color: #22c55e; 
-    animation: ${pulse} 2s infinite;
-  }
-
-  @media (max-width: 1284px) {
-    font-size: 12px;
-    padding: 6px 12px;
-  }
-`;
-// ------------------------------------------------
-
-// Styled component for the container of the introduction section
-export const IntroductionContainer = styled.div`
-  background: ${({ theme }) => theme.card_light};
-  display: flex;
-  justify-content: center;
-  position: relative;
-  padding: 80px 30px;
-
-  // Media queries for responsive design
-  @media (max-width: 1284px) {
-    padding: 66px 16px;
-  }
-
-  @media (max-width: 1284) {
-    padding: 32px 16px;
-  }
-
-  z-index: 1;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 70% 95%, 0 100%);
-`;
-
-// Styled component for the background of the introduction section
-export const IntroductionBg = styled.div`
-  position: absolute;
-  display: flex;
-  justify-content: end;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  max-width: 1360px;
-  overflow: hidden;
-  padding: 0 30px;
-  top: 50%;
-  left: 50%;
-  -webkit-transform: translateX(-50%) translateY(-50%);
-  transform: translateX(-50%) translateY(-50%);
-
-  // Media query for responsive design
-  @media (max-width: 1284px) {
-    justify-content: center;
-    padding: 0 0px;
+    background: var(--good);
   }
 `;
 
-// Styled component for the inner container of the introduction section
-export const IntroductionInnerContainer = styled.div`
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  max-width: 1100px;
-
-  // Media query for responsive design
-  @media (max-width: 1284px) {
-    flex-direction: column;
-  }
-`;
-
-// Styled component for the left container of the introduction section
-export const IntroductionLeftContainer = styled.div`
-  width: 100%;
-  order: 1;
-
-  // Media queries for responsive design
-  @media (max-width: 1284px) {
-    order: 2;
-    margin-bottom: 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  @media (max-width: 1284px) {
-    order: 2;
-    margin-bottom: 30px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-`;
-
-// Styled component for the right container of the introduction section
-export const IntroductionRightContainer = styled.div`
-  width: 100%;
-  display: flex;
-  order: 2;
-  justify-content: end;
-  gap: 12px;
-
-  // Media queries for responsive design
-  @media (max-width: 1284px) {
-    order: 1;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 80px;
-  }
-
-  @media (max-width: 1284px) {
-    margin-bottom: 30px;
-  }
-`;
-
-// Styled component for the image in the introduction section
-export const Img = styled.img`
-  position: relative;
-  width: 100%;
-  height: 100%;
-  max-width: 400px;
-  max-height: 400px;
-  border-radius: 50%;
-  border: 2px solid ${({ theme }) => theme.primary};
-
-  // Media queries for responsive design
-  @media (max-width: 1284px) {
-    max-width: 400px;
-    max-height: 400px;
-  }
-
-  @media (max-width: 1284px) {
-    max-width: 280px;
-    max-height: 280px;
-  }
-`;
-
-// Styled component for the title in the introduction section
-export const Title = styled.div`
+export const Name = styled.h1`
+  margin-top: 16px;
+  font-size: clamp(40px, 6.2vw, 68px);
   font-weight: 700;
-  font-size: 50px;
-  color: ${({ theme }) => theme.text_primary};
-  line-height: 68px;
-
-  // Media queries for responsive design
-  @media (max-width: 1284px) {
-    text-align: center;
-  }
-
-  @media (max-width: 1284px) {
-    font-size: 40px;
-    line-height: 48px;
-    margin-bottom: 8px;
-  }
+  letter-spacing: -0.03em;
+  line-height: 1.02;
 `;
 
-// Styled component for the text loop in the introduction section
-export const TextLoop = styled.div`
+export const Role = styled.p`
+  min-height: 1.4em;
+  margin-top: 12px;
+  color: var(--accent);
+  font-family: var(--heading);
+  font-size: clamp(22px, 3vw, 30px);
   font-weight: 600;
-  font-size: 32px;
-  display: flex;
-  gap: 12px;
-  color: ${({ theme }) => theme.text_primary};
-  line-height: 68px;
-
-  // Media queries for responsive design
-  @media (max-width: 1284px) {
-    text-align: center;
-  }
-
-  @media (max-width: 1284px) {
-    font-size: 22px;
-    line-height: 48px;
-    margin-bottom: 16px;
-  }
+  line-height: 1.4;
 `;
 
-// Styled component for the span element in the introduction section
-export const Span = styled.span`
-  color: ${({ theme }) => theme.primary};
-  cursor: pointer;
+const blink = keyframes`
+  50% { opacity: 0; }
 `;
 
-// Styled component for the subtitle in the introduction section
-export const SubTitle = styled.div`
-  font-size: 20px;
-  line-height: 32px;
-  margin-bottom: 42px;
-  color: ${({ theme }) => theme.text_primary + 95};
-
-  // Media queries for responsive design
-  @media (max-width: 1284px) {
-    text-align: center;
-  }
-
-  @media (max-width: 1284px) {
-    font-size: 20px;
-    line-height: 32px;
-  }
+export const Cursor = styled.span`
+  display: inline-block;
+  width: 2px;
+  height: 0.95em;
+  margin-left: 4px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: ${blink} 1.1s steps(1) infinite;
 `;
 
-// Styled component for the resume button in the introduction section
-export const MenuButton = styled.a`
-  -webkit-appearance: button;
-  -moz-appearance: button;
-  appearance: button;
-  text-decoration: none;
-  width: 225px;
-  text-align: center;
-  padding: 16px 10px;
-  color: ${({ theme }) => theme.text_primary};
-  border-radius: 20px;
-  box-margin: 16px;
-  cursor: pointer;
+export const Summary = styled.p`
+  max-width: 56ch;
+  margin-top: 14px;
+  color: var(--muted);
   font-size: 18px;
-  font-weight: 600;
-  transition: all 0.2s ease-in-out !important;
-  background: ${({ theme }) => theme.primary};
-  box-shadow: 5px 5px 40px #4B0082;
+`;
 
-  // Hover effect for the button
-  &:hover {
-    transform: scale(1.05);
-    transition: all 0.4s ease-in-out;
-    box-shadow: 20px 20px 60px #1F2634;
-    filter: brightness(1);
+export const Credentials = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  margin-top: 24px;
+  a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.35;
+    text-decoration: none;
   }
-
-  // Media query for responsive design
-  @media (max-width: 1284px) {
-    padding: 12px 0;
-    min-width: 300px;
-    height: 50px;
-    width: 100%;
-    top margin: 16px;
-    font-size: 18px;
+  strong {
+    display: block;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+  }
+  a:hover strong {
+    color: var(--accent);
   }
 `;
 
-export const MenuButtonContainer = styled.div`
+export const Actions = styled.div`
   display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+  @media (max-width: 480px) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    a {
+      padding-inline: 10px;
+    }
+  }
+`;
 
-  @media (max-width: 1284px) {
-    flex-direction: column;
-    max-width: 300px;
-    align-items: center;
+export const Portrait = styled.div`
+  position: relative;
+  @media (max-width: 760px) {
+    order: -1;
+    width: 168px;
+  }
+`;
+
+export const Photo = styled.img`
+  position: relative;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  border: 3px solid var(--primary);
+`;
+
+export const Metrics = styled.dl`
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 64px;
+  padding: 28px 0;
+  border-block: 1px solid var(--border);
+  div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  dd {
+    font-family: var(--heading);
+    font-size: clamp(30px, 3.6vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  dt {
+    max-width: 30ch;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  @media (max-width: 860px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 18px;
+    margin-top: 40px;
   }
 `;

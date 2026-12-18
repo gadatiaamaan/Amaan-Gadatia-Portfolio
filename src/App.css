@@ -1,45 +1,132 @@
-/* Importing the Poppins font from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+/* Theme colors. Every component reads these variables. */
+:root {
+  --bg: #12111a;
+  --surface: #1a1924;
+  --raised: #252333;
+  --border: #35324a;
+  --text: #f3f1f8;
+  --muted: #aca7bd;
+  --primary: #854ce6;
+  --primary-hover: #7439d8;
+  --accent: #b99af5;
+  --good: #4ade80;
+  --bad: #fda4a4;
+  --heading: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: dark;
+}
 
-/* Resetting box-sizing and setting the font family for the entire document */
+:root[data-theme='light'] {
+  --bg: #faf9fc;
+  --surface: #ffffff;
+  --raised: #efebf7;
+  --border: #d9d3e5;
+  --text: #1b1825;
+  --muted: #5c566c;
+  --primary: #7a3fe0;
+  --primary-hover: #6930cb;
+  --accent: #6d33d1;
+  --good: #15803d;
+  --bad: #b42323;
+  color-scheme: light;
+}
+
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/* Setting smooth scroll behavior for the HTML element */
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* Resetting margin and padding for the body and setting the font family */
+/* Black logos turn white in the dark theme */
+html:not([data-theme='light']) .mono-logo {
+  filter: invert(1);
+}
+
+/* Keep the page still while the project dialog is open */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
-    margin: 0 !important;
-    padding: 0;
-    font-family: 'Montserrat', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Customizing the scrollbar width and appearance */
-/* Width */
-::-webkit-scrollbar {
-    width: 4px;
-    height: 80px;
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
-/* Track */
-::-webkit-scrollbar-track {
-    background: #222A35;
+p {
+  text-wrap: pretty;
 }
 
-/* Handle */
-::-webkit-scrollbar-thumb {
-    background: #575C66;
-    border-radius: 6px;
+img,
+svg {
+  display: block;
 }
 
-/* Handle on hover */
-::-webkit-scrollbar-thumb:hover {
-    background: #626970;
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  header,
+  #contactme {
+    display: none !important;
+  }
 }
