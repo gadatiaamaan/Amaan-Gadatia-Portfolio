@@ -24,7 +24,7 @@ export const Bio = {
 // Credentials shown beside the introduction
 export const credentials = [
   { id: "georgia-tech", img: "logos/gt.webp", title: "MS in Computer Science, AI", detail: "Georgia Tech, 4.0 GPA, 2026" },
-  { id: "oxford", img: "logos/oxford.webp", title: "Artificial Intelligence Programme", detail: "Oxford Saïd Business School" },
+  { id: "oxford", img: "logos/oxford.webp", title: "Artificial Intelligence Programme", detail: "Oxford Saïd Business School, 2026" },
 ];
 
 // Headline numbers shown under the introduction
@@ -317,6 +317,7 @@ export const education = [
     img: "logos/oxford.webp",
     school: "University of Oxford, Saïd Business School",
     degree: "Oxford Artificial Intelligence Programme (Executive Certificate)",
+    date: "Sep 2026 - Nov 2026",
     grade: "Completed",
     desc: "Studied the strategic deployment, ethical implications, and business applications of AI, and how to drive adoption at the enterprise level.",
     topics: [

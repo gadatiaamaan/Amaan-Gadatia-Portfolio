@@ -126,7 +126,9 @@ export const Portrait = styled.div`
   position: relative;
   @media (max-width: 760px) {
     order: -1;
-    width: 168px;
+    justify-self: center;
+    width: 190px;
+    margin: 26px 0 22px;
   }
 `;
 

@@ -20,6 +20,10 @@ export const Bar = styled.div`
   @media (max-width: 700px) {
     padding: 0 18px;
   }
+  @media (max-width: 400px) {
+    gap: 4px;
+    padding-right: 4px;
+  }
 `;
 
 export const Brand = styled.a`
@@ -29,6 +33,9 @@ export const Brand = styled.a`
   letter-spacing: -0.01em;
   white-space: nowrap;
   text-decoration: none;
+  @media (max-width: 400px) {
+    font-size: 17px;
+  }
 `;
 
 export const Links = styled.nav`
@@ -71,6 +78,9 @@ export const Actions = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
+  @media (max-width: 400px) {
+    gap: 0;
+  }
 `;
 
 export const IconButton = styled.button`
@@ -104,5 +114,8 @@ export const ResumeLink = styled.a`
   text-decoration: none;
   &:hover {
     background: var(--primary-hover);
+  }
+  @media (max-width: 400px) {
+    padding: 8px 12px;
   }
 `;

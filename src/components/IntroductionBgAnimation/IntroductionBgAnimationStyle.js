@@ -9,7 +9,13 @@ export const Div = styled.div`
     width: 100%;
     height: 100%;
   }
-  @media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  @media (max-width: 760px) {
+    /* The drawing is about half the size here, so its lines need to be thicker */
+    path {
+      stroke-width: 2;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
     display: none;
   }
 `;
