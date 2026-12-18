@@ -615,6 +615,19 @@ export const projects = [
     webapp: "",
   },
   {
+    id: "horse-race",
+    title: "Horse Race",
+    date: "2022",
+    summary: "An animated race in the terminal, written in C++ both with and without classes to compare the two styles.",
+    description:
+      "The same simulation written in object-oriented and procedural C++17. Tests run 2,500 races in both versions and require every turn to match. Each race can be replayed from its number on any computer, and up to a million can be run at once to see the odds. The share of ties is checked against the exact probability, worked out from the rules of the race.",
+    tags: ["C++", "Object-Oriented Design", "Simulation"],
+    alsoUses: ["Unit Testing"],
+    category: "Back-End",
+    github: "https://github.com/gadatiaamaan/Horse-Race",
+    webapp: "",
+  },
+  {
     id: "parsing-file-io",
     title: "Parsing and File I/O",
     date: "2022",
