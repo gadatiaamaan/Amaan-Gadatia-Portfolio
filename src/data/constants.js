@@ -472,6 +472,19 @@ export const projects = [
     webapp: "",
   },
   {
+    id: "bank-atm",
+    title: "Bank ATM",
+    date: "2023",
+    summary: "A Java ATM built on a ledger, with exact amounts, protected PINs, and transfers that survive a crash.",
+    description:
+      "A terminal ATM in Java 21 where customers deposit, withdraw, and send money, and an admin manages accounts and interest. Every change is saved to an append-only ledger before it takes effect, and a transfer is a single record, so it can't stop halfway. Amounts are whole cents, PINs are stored only as salted hashes, and three wrong tries lock an account. The 51 tests include cutting the ledger off at every byte to prove that it recovers from a crash.",
+    tags: ["Java", "Event Sourcing", "Crash Recovery", "Object-Oriented Programming (OOP)"],
+    alsoUses: ["Maven", "JUnit", "Unit Testing", "Hashing"],
+    category: "Back-End",
+    github: "https://github.com/gadatiaamaan/Bank-ATM",
+    webapp: "",
+  },
+  {
     id: "chat",
     title: "Real-Time Chat Application",
     date: "2023",
@@ -544,19 +557,6 @@ export const projects = [
     alsoUses: ["Unit Testing"],
     category: "Back-End",
     github: "https://github.com/gadatiaamaan/Expression-Based-Evaluator",
-    webapp: "",
-  },
-  {
-    id: "bank-atm",
-    title: "Bank ATM System",
-    date: "2023",
-    summary:
-      "An ATM simulator with secure logins, transactions, and an admin mode for managing accounts.",
-    description:
-      "A Java application that emulates a real Automated Teller Machine. Administrators can securely log in to add or remove users, list all accounts, and apply interest to savings. Users get a secure login for checking balances and making transactions.",
-    tags: ["Java", "Object-Oriented Programming (OOP)", "Serialization", "Hashing"],
-    category: "Back-End",
-    github: "https://github.com/gadatiaamaan/Bank-ATM",
     webapp: "",
   },
   {
