@@ -502,6 +502,19 @@ const allProjects = [
     webapp: "https://amaangadatiaportfolio.netlify.app",
   },
   {
+    id: "b-tree",
+    title: "B-Tree",
+    date: "2022",
+    summary: "The data structure behind many databases, in C++, with range searches that skip most of the tree.",
+    description:
+      "A B-tree written from scratch as a reusable C++17 template, with a program that draws it as it changes. It supports adding, removing, finding, and range searches, and the number of children in each node is configurable. With a million keys, nodes of up to 256 children need only 3 levels. Tests verify every rule of the structure and compare it with the standard library's std::set after each of 12,000 random changes, for five node sizes.",
+    tags: ["C++", "Data Structures", "Algorithms", "Database Indexing"],
+    alsoUses: ["Unit Testing"],
+    category: "Back-End",
+    github: "https://github.com/gadatiaamaan/B-Tree",
+    webapp: "",
+  },
+  {
     id: "search-tree",
     title: "Self-Balancing Binary Search Tree",
     date: "2022",
