@@ -615,6 +615,19 @@ export const projects = [
     webapp: "",
   },
   {
+    id: "bubble-sort",
+    title: "Bubble Sort with Pointers",
+    date: "2022",
+    summary: "A C sorting function that works on any type of data, with a program that shows every swap.",
+    description:
+      "A generic bubble sort in C11 with the same style of interface as the standard library's qsort. It uses void pointers, byte-level swaps, and function pointers to sort numbers, words, or structs, and reports each swap through a callback. It stops early once the data is in order, and results match qsort for 2,000 random arrays. Written to practice pointers and memory, with the sort fully separate from the program that displays it.",
+    tags: ["C", "Pointers", "Algorithms"],
+    alsoUses: ["Unit Testing"],
+    category: "Back-End",
+    github: "https://github.com/gadatiaamaan/Pointers-Bubble-Sort",
+    webapp: "",
+  },
+  {
     id: "horse-race",
     title: "Horse Race",
     date: "2022",
