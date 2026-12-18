@@ -360,7 +360,7 @@ export const education = [
  * the rest are listed under "More projects". Set `illustration: true` when the
  * image is a drawing and not a real screenshot.
  */
-const allProjects = [
+export const projects = [
   {
     id: "careertracker",
     featured: true,
@@ -602,19 +602,15 @@ const allProjects = [
   },
   {
     id: "n-queens",
-    // Hidden: boards from 6 to 12 queens have queens attacking each other.
-    // Remove this line once the diagonal check in the repository is fixed.
-    hidden: true,
-    title: "N-Queens Problem Solver",
+    title: "N-Queens",
     date: "2021",
-    summary: "Places N queens on a board so none attack each other, using stack-based backtracking.",
+    summary: "A C++ solver that places queens on a chessboard so none attack each other, for boards up to a million.",
     description:
-      "A C++ program that places a chosen number of queens on an N x N chessboard so that none of them threaten each other. It explores and validates configurations with stack-based backtracking, using a vector to detect conflicts and conditional checks to handle edge cases.",
-    tags: ["C++", "Data Structures", "Backtracking"],
+      "Solves the classic N-Queens puzzle in three ways: backtracking with an explicit stack to list solutions, a direct construction that places a million queens without searching, and bitmasks to count every solution. Each square is checked in constant time by tracking columns and diagonals. Every answer is verified before it's shown, and the tests match the published solution counts for boards up to 12.",
+    tags: ["C++", "Algorithms", "Backtracking", "Data Structures"],
+    alsoUses: ["Unit Testing"],
     category: "Back-End",
     github: "https://github.com/gadatiaamaan/N-Queens",
     webapp: "",
   },
 ];
-
-export const projects = allProjects.filter(({ hidden }) => !hidden);
