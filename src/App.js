@@ -23,11 +23,11 @@ function App() {
       <main>
         <Introduction />
         <Experience />
-        <Strengths onOpenProject={setProject} />
         <Education />
         <Projects onOpen={setProject} />
         <JobMatch onOpenProject={setProject} />
         <Skills onOpenProject={setProject} />
+        <Strengths onOpenProject={setProject} />
         <Contact />
       </main>
       <Footer />
