@@ -559,6 +559,19 @@ const allProjects = [
     webapp: "",
   },
   {
+    id: "heap-merge",
+    title: "Heap Merge",
+    date: "2022",
+    summary: "A C++ priority queue that merges with another in a handful of steps, even with millions of values.",
+    description:
+      "A skew heap written from scratch as a reusable C++17 template, with a program that draws two heaps and merges them. Adding, removing, and merging each take O(log n) steps on average. In one test, merging two heaps of a million numbers took 21 comparisons, where a standard array-based heap needed 3.7 million. It avoids recursion, so very deep trees can't overflow the stack, and is tested through 50,000 random changes and merges.",
+    tags: ["C++", "Data Structures", "Algorithms", "Priority Queue"],
+    alsoUses: ["Unit Testing"],
+    category: "Back-End",
+    github: "https://github.com/gadatiaamaan/Heap-Merge",
+    webapp: "",
+  },
+  {
     id: "spell-checker",
     title: "Spell Checker",
     date: "2022",
