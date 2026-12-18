@@ -494,6 +494,20 @@ export const projects = [
     webapp: "",
   },
   {
+    id: "login-auth",
+    title: "Login Authentication App",
+    date: "2024",
+    summary:
+      "A full-stack sign-in system where people can see every device using their account and sign out of any of them.",
+    description:
+      "Accounts and sign-in built with React, Express, and MongoDB. Passwords are stored only as salted scrypt hashes, and the browser holds a random session token that scripts can't read. Changing a password ends every other session in the same database step. Guesses are counted before they are checked, so sending many at once doesn't get past the limit. Tested with 27 API tests against a real MongoDB and 5 browser tests in Chrome.",
+    tags: ["React.js", "Node.js", "Express.js", "MongoDB", "Web Security", "Tailwind CSS"],
+    alsoUses: ["Vite", "JavaScript", "RESTful APIs", "NoSQL", "GitHub Actions", "CI/CD", "Integration Testing", "End-to-End Testing"],
+    category: "Full-Stack",
+    github: "https://github.com/gadatiaamaan/Login-Authentication-Application",
+    webapp: "",
+  },
+  {
     id: "spell-checker",
     title: "Spell Checker",
     date: "2022",
