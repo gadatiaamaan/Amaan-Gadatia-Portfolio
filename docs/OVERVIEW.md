@@ -10,7 +10,7 @@ Most portfolios list skills and ask the reader to take them on trust. Recruiters
 
 This one shows the evidence:
 
-- **Job match:** paste a job description and see which requirements are met, with the role, project, or degree behind each one. It shows the gaps too.
+- **Job match:** paste a job description and see which requirements are met, from tools to soft skills, with the role, project, or degree behind each one. It shows the gaps too.
 - **Skills with proof:** each skill shows how many roles and projects used it, and selecting it shows which.
 - **Strengths with proof:** qualities such as ownership and communication, each with a real example one click away.
 - **Projects in depth:** a short card for each main project, with the full story one click away.
@@ -54,7 +54,7 @@ A list of skills is a claim. Linking each one to real work lets the reader check
 - **Keeping skill counts right.** Projects use different names for the same thing, such as "React.js" and "React". Counts are calculated from the content with a list of equivalent names, never typed in by hand.
 
 **How is it tested?**
-Fourteen tests cover the page, including the strengths, the job match, its fallback, the skill links, and the contact form. Four more cover the function, using a stand-in for the Claude API so they are free to run. Layout was checked at five screen setups, from small phones to desktop.
+Forty-five tests cover the page, including the strengths, the job match, its fallback, the skill links, and the contact form. Five more cover the function, using a stand-in for the Claude API so they are free to run. Layout was checked at five screen setups, from small phones to desktop.
 
 **What happens to a job description someone pastes?**
 It is sent to Anthropic's Claude for the comparison. This site doesn't store it.
@@ -69,7 +69,7 @@ CareerTracker and this portfolio use real screenshots. The other main projects u
 | | |
 |---|---|
 | **Stack** | React 18, Styled Components, Netlify Functions, Claude API, EmailJS |
-| **Tests** | 14 page tests and 4 function tests: `npm test` and `npm run test:api` |
+| **Tests** | 45 page tests and 5 function tests: `npm test` and `npm run test:api` |
 | **AI feature** | Job match, with keyword matching as a fallback |
 | **Setup** | `npm install`, then `npm start` |
 

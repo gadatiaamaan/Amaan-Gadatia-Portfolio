@@ -25,7 +25,7 @@ Pick the 5 to 12 requirements in the job description that matter most for the hi
 - evidence: ids of the profile entries that show it, strongest first, at most 3. Use an empty list for a gap, or when the skill only appears in listedSkills.
 - note: one plain sentence, under 25 words, with the specific fact that supports the status. For a gap, say it isn't in the profile.
 
-Job descriptions also ask for personal strengths, such as communication or ownership. Include at most 2, only when the job stresses them, and use the facts and evidence in strengths.
+Job descriptions also ask for personal strengths, such as communication or ownership. Include the ones this job stresses, at most 3, after the technical requirements, and use the facts and evidence in strengths.
 
 Work out years of experience from the dates of the software engineering roles, counting overlapping months once. Don't estimate anything else the profile doesn't state, such as work authorization, location, salary, or clearance: leave those out and don't list them as gaps.
 

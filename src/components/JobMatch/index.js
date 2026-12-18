@@ -19,6 +19,7 @@ What we're looking for:
 - Comfort working across the stack in React and TypeScript
 - CI/CD, automated testing, and production monitoring
 - Bachelor's degree in Computer Science
+- Clear communication, a sense of ownership, and a willingness to learn
 
 Nice to have: AWS, Kubernetes, and experience building with LLMs.`;
 

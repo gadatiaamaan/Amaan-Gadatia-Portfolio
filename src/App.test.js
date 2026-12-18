@@ -129,13 +129,52 @@ test('selecting a strength shows an example with links', () => {
 test('keyword match finds strengths, but not everyday uses of the words', () => {
   const names = (text) => matchByKeyword(text).requirements.map(({ requirement }) => requirement);
   expect(names('Strong written and verbal communication, a quick learner, and a team player who takes ownership.'))
-    .toEqual(['Willingness to learn', 'Communication', 'Teamwork', 'Ownership']);
+    .toEqual(['Willingness to learn', 'Communication', 'Written communication', 'Teamwork', 'Ownership']);
   expect(names('We build communication tools for home ownership. Meet our leadership team.')).toEqual([]);
   // Every strength can be found by its own name, or by a common phrase that includes it
   strengths.flatMap((group) => group.items).forEach(({ name }) => {
     const phrase = { Communication: 'communication skills', Leadership: 'leadership skills', Ownership: 'sense of ownership', Creativity: 'creative thinking', Dependability: 'dependable engineer', Initiative: 'takes initiative' }[name] || name;
     expect([name, names(phrase).includes(name)]).toEqual([name, true]);
   });
+});
+
+test.each([
+  ['Strong analytical and problem solving abilities', ['Problem solving', 'Critical thinking']],
+  ['Excellent verbal and written communication skills', ['Communication', 'Written communication']],
+  ['Strong written and verbal communication skills', ['Communication', 'Written communication']],
+  ['Ability to communicate complex technical concepts to non-technical stakeholders', ['Communication']],
+  ['Ability to work independently and as part of a team', ['Teamwork', 'Initiative']],
+  ['Works well in a team environment', ['Teamwork']],
+  ['Collaborate with cross-functional teams', ['Teamwork']],
+  ['Mentor junior engineers', ['Mentoring']],
+  ['Lead projects from design to delivery', ['Leadership']],
+  ['Demonstrated leadership', ['Leadership']],
+  ['Own features from design to production', ['Ownership']],
+  ['Highly motivated and proactive', ['Initiative']],
+  ['Able to prioritize and manage multiple tasks', ['Time management']],
+  ['Comfortable with ambiguity', ['Adaptability']],
+  ['Adapt quickly to new technologies', ['Adaptability']],
+  ['Passion for learning new technologies', ['Willingness to learn']],
+  ['Growth mindset', ['Willingness to learn']],
+  ['A curious mind', ['Curiosity']],
+  ['Give and receive feedback', ['Openness to feedback']],
+  ['Keen eye for detail', ['Attention to detail']],
+  ['Reliable and dependable', ['Dependability']],
+  ['Creative and innovative thinker', ['Creativity']],
+  ['Write clear design documents', ['Written communication']],
+  ['Think in systems', ['Systems thinking']],
+  ['Ability to work under pressure', ['Composure under pressure']],
+  ['Empathy for users', ['Customer focus']],
+  // Ordinary uses of similar words
+  ['We help customers communicate with their teams', []],
+  ['Build reliable, scalable services for creative professionals', []],
+  ['Own your career. Learning and development stipend', []],
+  ['Health benefits and team events. Customer support platform', []],
+  ['Lead generation product and mentor marketplace', []],
+])('keyword match reads strengths in "%s"', (text, expected) => {
+  const own = strengths.flatMap((group) => group.items.map(({ name }) => name));
+  const found = matchByKeyword(text).requirements.map(({ requirement }) => requirement).filter((name) => own.includes(name));
+  expect(found.sort()).toEqual([...expected].sort());
 });
 
 test('confirms a sent message and clears the form', async () => {
