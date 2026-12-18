@@ -95,7 +95,7 @@ const Contact = () => {
     if (status === 'sending') return;
     setStatus('sending');
     try {
-      await emailjs.sendForm('service_ytd8xw7', 'template_v2474xi', form.current, '2IRsilF-WjGz_Wj5K');
+      await emailjs.sendForm('service_pco65kg', 'template_v2474xi', form.current, '2IRsilF-WjGz_Wj5K');
       form.current.reset();
       setStatus('sent');
     } catch (error) {
