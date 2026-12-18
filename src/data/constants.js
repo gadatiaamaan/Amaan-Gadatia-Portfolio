@@ -547,12 +547,13 @@ const allProjects = [
   },
   {
     id: "spell-checker",
-    title: "Spell Checker and Word Suggestion Program",
+    title: "Spell Checker",
     date: "2022",
-    summary: "Checks words against a hashed dictionary and suggests similar ones.",
+    summary: "Finds spelling mistakes in text and files, and ranks the most likely corrections.",
     description:
-      "A spell checker and word suggestion program written in C++. It uses hash tables for efficient word storage and retrieval, so words can be compared quickly, checked, and corrected. It reads and writes files through C++ standard streams, measures its own execution time, and is built with GNU Make.",
-    tags: ["C++", "Data Structures", "Hashing", "Algorithm Design", "File I/O"],
+      "A C++17 spell checker with a 240,000-word dictionary and a hash table written from scratch. It checks words, sentences, and whole files, and finds corrections using Damerau-Levenshtein edit distance, ranked by how common each word is. It understands word endings and possessives, and skips web addresses, code, and acronyms. On a list of 95 common misspellings, the right word was the first suggestion for 85 and in the top five for all of them.",
+    tags: ["C++", "Data Structures", "Hashing", "Algorithms", "Edit Distance", "File I/O"],
+    alsoUses: ["Unit Testing"],
     category: "Back-End",
     github: "https://github.com/gadatiaamaan/Dictionary-Spelling-Checker",
     webapp: "",
