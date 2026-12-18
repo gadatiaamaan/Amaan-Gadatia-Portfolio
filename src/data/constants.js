@@ -32,7 +32,7 @@ export const metrics = [
   { value: "$58B+", label: "in annual insurance payments run through systems I supported at USAA" },
   { value: "3–5K", label: "transactions per second through event-driven services I built" },
   { value: "~70%", label: "lower system latency after observability and alerting work" },
-  { value: "95.8%", label: "accuracy from the AI agent I built for the ARC-AGI reasoning benchmark" },
+  { value: "100+", label: "integration tests behind CareerTracker, the open-source AI platform I built and launched" },
 ];
 
 /*
@@ -358,8 +358,9 @@ export const education = [
  * Projects section data
  * `summary` is the short text on the page; `description` is shown in the dialog.
  * `featured` gets the large card, `highlighted` gets a card with an image, and
- * the rest are listed under "More projects". Set `illustration: true` when the
- * image is a drawing and not a real screenshot.
+ * the rest are listed under "More projects" in this order. `unlisted` projects
+ * are left out of the section, but still open from the skills and the job match.
+ * Set `illustration: true` when the image is a drawing and not a real screenshot.
  */
 export const projects = [
   {
@@ -369,11 +370,6 @@ export const projects = [
     date: "2026",
     summary:
       "An open-source platform that keeps every application, interview, and follow-up in one place, scores each job against your profile, and tailors a resume without ever inventing experience.",
-    highlights: [
-      "6 AI features behind a provider-agnostic OpenAI and Google Gemini interface",
-      "Server-side guardrails that build every resume from real profile records",
-      "100+ integration tests with JUnit and Testcontainers, with CI on GitHub Actions",
-    ],
     description:
       "Built and launched an open-source, full-stack job search platform that keeps every application, deadline, interview, and follow-up in one place, with a dashboard showing what needs attention today. Paste a job posting or an interview email and the form fills itself in; each job gets a profile-match score with skill gaps, plus a tailored resume and cover letter. Integrated OpenAI and Google Gemini behind a provider-agnostic interface powering 6 AI features, with server-side guardrails that build every resume from real profile records so the AI can reword and prioritize but never invent experience. Built with a Java 21 Spring Boot REST API, PostgreSQL with Flyway migrations, and a React 19 + TypeScript frontend, shipped as a single Docker image with optional password sign-in, rate limiting, and SSRF protection. Backed by 100+ integration tests with JUnit and Testcontainers, CI on GitHub Actions, one-command Docker setup, and one-click deployment to Render.",
     image: "projects/careertracker.webp",
@@ -392,25 +388,6 @@ export const projects = [
     ],
     category: "Full-Stack",
     github: "https://github.com/gadatiaamaan/CareerTracker",
-    webapp: "",
-  },
-  {
-    id: "arc-agi",
-    highlighted: true,
-    title: "ARC-AGI Benchmark Agent",
-    date: "2026",
-    summary:
-      "An autonomous agent that solves abstract visual reasoning puzzles, reaching 95.8% accuracy (92 of 96).",
-    description:
-      "Designed and built an autonomous AI agent capable of solving abstract visual reasoning problems from the ARC-AGI benchmark, a rigorous test of artificial general intelligence that evaluates pattern recognition, spatial reasoning, and rule generalization. The agent achieved a 95.8% accuracy rate (92/96) across all problem sets by analyzing input-output grid patterns, inferring the underlying transformation rules, and generalizing them to unseen test cases. Built a scalable library of grid transformations and a scoring pipeline that evaluates and composes multi-step reasoning sequences dynamically, so the agent can tackle challenges that no single operation could solve.",
-    image: "projects/arc-agi.webp",
-    illustration: true,
-    tags: [
-      "Python", "NumPy", "AI Agent", "Knowledge-Based AI", "Heuristic Search",
-      "Pattern Recognition", "Algorithm Design", "Grid Transformations",
-    ],
-    category: "AI / ML",
-    github: "",
     webapp: "",
   },
   {
@@ -499,7 +476,39 @@ export const projects = [
     webapp: "",
   },
   {
+    id: "arc-agi",
+    title: "ARC-AGI Benchmark Agent",
+    date: "2026",
+    summary:
+      "An AI agent that works out the rule behind a visual puzzle from a few examples, then applies it to a new one.",
+    description:
+      "Designed and built an autonomous AI agent capable of solving abstract visual reasoning problems from the ARC-AGI benchmark, a rigorous test of artificial general intelligence that evaluates pattern recognition, spatial reasoning, and rule generalization. The agent achieved a 95.8% accuracy rate (92/96) across all problem sets by analyzing input-output grid patterns, inferring the underlying transformation rules, and generalizing them to unseen test cases. Built a scalable library of grid transformations and a scoring pipeline that evaluates and composes multi-step reasoning sequences dynamically, so the agent can tackle challenges that no single operation could solve.",
+    image: "projects/arc-agi.webp",
+    illustration: true,
+    tags: [
+      "Python", "NumPy", "AI Agent", "Knowledge-Based AI", "Heuristic Search",
+      "Pattern Recognition", "Algorithm Design", "Grid Transformations",
+    ],
+    category: "AI / ML",
+    github: "",
+    webapp: "",
+  },
+  {
+    id: "spell-checker",
+    title: "Spell Checker",
+    date: "2022",
+    summary: "Finds spelling mistakes in text and files, and ranks the most likely corrections.",
+    description:
+      "A C++17 spell checker with a 240,000-word dictionary and a hash table written from scratch. It checks words, sentences, and whole files, and finds corrections using Damerau-Levenshtein edit distance, ranked by how common each word is. It understands word endings and possessives, and skips web addresses, code, and acronyms. On a list of 95 common misspellings, the right word was the first suggestion for 85 and in the top five for all of them.",
+    tags: ["C++", "Data Structures", "Hashing", "Algorithms", "Edit Distance", "File I/O"],
+    alsoUses: ["Unit Testing"],
+    category: "Back-End",
+    github: "https://github.com/gadatiaamaan/Dictionary-Spelling-Checker",
+    webapp: "",
+  },
+  {
     id: "portfolio",
+    unlisted: true,
     title: "Personal Portfolio Website",
     date: "2024",
     summary:
@@ -573,20 +582,8 @@ export const projects = [
     webapp: "",
   },
   {
-    id: "spell-checker",
-    title: "Spell Checker",
-    date: "2022",
-    summary: "Finds spelling mistakes in text and files, and ranks the most likely corrections.",
-    description:
-      "A C++17 spell checker with a 240,000-word dictionary and a hash table written from scratch. It checks words, sentences, and whole files, and finds corrections using Damerau-Levenshtein edit distance, ranked by how common each word is. It understands word endings and possessives, and skips web addresses, code, and acronyms. On a list of 95 common misspellings, the right word was the first suggestion for 85 and in the top five for all of them.",
-    tags: ["C++", "Data Structures", "Hashing", "Algorithms", "Edit Distance", "File I/O"],
-    alsoUses: ["Unit Testing"],
-    category: "Back-End",
-    github: "https://github.com/gadatiaamaan/Dictionary-Spelling-Checker",
-    webapp: "",
-  },
-  {
     id: "heap-of-students",
+    unlisted: true,
     title: "Heap of Students",
     date: "2022",
     summary: "A C++ program that checks a file of student records and turns it into clear reports.",
@@ -616,6 +613,7 @@ export const projects = [
   },
   {
     id: "bubble-sort",
+    unlisted: true,
     title: "Bubble Sort with Pointers",
     date: "2022",
     summary: "A C sorting function that works on any type of data, with a program that shows every swap.",
@@ -629,6 +627,7 @@ export const projects = [
   },
   {
     id: "horse-race",
+    unlisted: true,
     title: "Horse Race",
     date: "2022",
     summary: "An animated race in the terminal, written in C++ both with and without classes to compare the two styles.",
@@ -642,6 +641,7 @@ export const projects = [
   },
   {
     id: "parsing-file-io",
+    unlisted: true,
     title: "Parsing and File I/O",
     date: "2022",
     summary: "A small C++ program that reads a text file, checks every record, and saves the results safely.",

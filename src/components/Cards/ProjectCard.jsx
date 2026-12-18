@@ -36,12 +36,19 @@ const Media = styled.div`
     object-position: top;
   }
   ${({ $featured }) =>
+    !$featured &&
+    css`
+      @media (max-width: 800px) {
+        display: none;
+      }
+    `}
+  ${({ $featured }) =>
     $featured &&
     css`
       @media (min-width: 900px) {
         aspect-ratio: auto;
         height: 100%;
-        min-height: 380px;
+        min-height: 300px;
         img {
           object-position: left top;
         }
@@ -55,7 +62,7 @@ const Body = styled.div`
   flex-direction: column;
   padding: ${({ $featured }) => ($featured ? '30px' : '20px')};
   @media (max-width: 600px) {
-    padding: 20px;
+    padding: ${({ $featured }) => ($featured ? '20px' : '16px 20px')};
   }
 `;
 
@@ -99,18 +106,8 @@ const Summary = styled.p`
   line-height: 1.5;
 `;
 
-const Highlights = styled.ul`
-  margin-bottom: 18px;
-  font-size: 16px;
-  line-height: 1.45;
-  li {
-    padding: 8px 0;
-    border-top: 1px solid var(--border);
-  }
-`;
-
 const ProjectCard = ({ project, featured, onOpen }) => {
-  const tags = project.tags.slice(0, featured ? 7 : 4);
+  const tags = project.tags.slice(0, featured ? 6 : 3);
   return (
     <Card $featured={featured}>
       <Media $featured={featured}>
@@ -122,13 +119,6 @@ const ProjectCard = ({ project, featured, onOpen }) => {
           <button type="button" onClick={() => onOpen(project)}>{project.title}</button>
         </Title>
         <Summary>{project.summary}</Summary>
-        {featured && project.highlights && (
-          <Highlights>
-            {project.highlights.map((text) => (
-              <li key={text}>{text}</li>
-            ))}
-          </Highlights>
-        )}
         <TagList style={{ marginTop: 'auto' }}>
           {tags.map((tag) => (
             <Tag key={tag}>{tag}</Tag>

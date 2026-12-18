@@ -34,7 +34,7 @@ A **React 18** single-page app styled with **Styled Components**, hosted on **Ne
 | **Introduction** | Current focus, degree and certificate, and headline results |
 | **Experience** | Roles with their results and technologies |
 | **Education** | Georgia Tech, Oxford, and earlier study |
-| **Projects** | Five main projects with images, and a list of smaller ones. Select any for details |
+| **Projects** | Four main projects with images, and a short list of others that expands. Select any for details |
 | **Job match** | Select "Use a sample job", then "Check the match" |
 | **Skills** | Select a skill to see the roles and projects that used it |
 | **Contact** | A form that reports whether the message was really sent |

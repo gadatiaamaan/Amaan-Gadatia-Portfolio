@@ -50,6 +50,25 @@ test('selecting a skill shows where it was used and opens the project', () => {
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 
+test('lists a few more projects at first, and the rest when asked', () => {
+  render(<App />);
+  const section = within(document.getElementById('projects'));
+  expect(section.getByText('Bank ATM')).toBeInTheDocument();
+  expect(section.queryByText('N-Queens')).not.toBeInTheDocument();
+  fireEvent.click(section.getByRole('button', { name: /^Show \d+ more$/ }));
+  expect(section.getByText('N-Queens')).toBeInTheDocument();
+  expect(section.queryByText('Horse Race')).not.toBeInTheDocument();
+  fireEvent.click(section.getByText('Show fewer'));
+  expect(section.queryByText('N-Queens')).not.toBeInTheDocument();
+});
+
+test('a project left out of the list still opens from its skill', () => {
+  render(<App />);
+  fireEvent.click(within(document.getElementById('skills')).getByText('C'));
+  fireEvent.click(within(screen.getByText("Where I've used C:").parentElement).getByText('Bubble Sort with Pointers'));
+  expect(screen.getByRole('dialog')).toBeInTheDocument();
+});
+
 const checkMatch = (job) => {
   fireEvent.change(screen.getByLabelText('Job description'), { target: { value: job } });
   fireEvent.click(screen.getByText('Check the match'));
