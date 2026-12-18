@@ -32,7 +32,7 @@ export const metrics = [
   { value: "$58B+", label: "in annual insurance payments run through systems I supported at USAA" },
   { value: "3–5K", label: "transactions per second through event-driven services I built" },
   { value: "~70%", label: "lower system latency after observability and alerting work" },
-  { value: "100%", label: "committed to learning: I earned my master's with a 4.0 while working full-time" },
+  { value: "100%", label: "committed to learning: I earned a 4.0 master's and an Oxford AI certificate while working full‑time" },
 ];
 
 /*
