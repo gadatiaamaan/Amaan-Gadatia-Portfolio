@@ -585,6 +585,19 @@ export const projects = [
     webapp: "",
   },
   {
+    id: "heap-of-students",
+    title: "Heap of Students",
+    date: "2022",
+    summary: "A C++ program that checks a file of student records and turns it into clear reports.",
+    description:
+      "Reads student records from a comma-separated file, validates every field, and writes four reports, including an alphabetical list and a summary of GPAs. A bad line is skipped with a message that gives its line number, field, and value. The highest GPAs are found with a bounded priority queue instead of sorting everyone. Written in C++17 with automatic memory management, and tested down to the exact text of each report.",
+    tags: ["C++", "Data Validation", "File Processing", "Priority Queue"],
+    alsoUses: ["Data Structures", "Algorithms", "Unit Testing"],
+    category: "Back-End",
+    github: "https://github.com/gadatiaamaan/Heap-of-Students",
+    webapp: "",
+  },
+  {
     id: "matrix-calculator",
     title: "Matrix Calculator",
     date: "2022",
