@@ -614,6 +614,19 @@ export const projects = [
     webapp: "",
   },
   {
+    id: "parsing-file-io",
+    title: "Parsing and File I/O",
+    date: "2022",
+    summary: "A small C++ program that reads a text file, checks every record, and saves the results safely.",
+    description:
+      "Reads records from a text file one at a time, so the size of the file doesn't matter. Numbers are parsed strictly, and a bad record is skipped with its line number and the reason. Results are written to a temporary file and renamed once they're complete, so a failure never damages an earlier result. Tested both as a parser and as a finished program working with real files.",
+    tags: ["C++", "File Processing", "Data Validation"],
+    alsoUses: ["Unit Testing"],
+    category: "Back-End",
+    github: "https://github.com/gadatiaamaan/Parsing-and-File-I-O",
+    webapp: "",
+  },
+  {
     id: "n-queens",
     title: "N-Queens",
     date: "2021",
