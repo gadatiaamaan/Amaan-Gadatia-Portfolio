@@ -3,7 +3,7 @@ import path from 'path';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import emailjs from '@emailjs/browser';
 import App from './App';
-import { concepts, education, experiences, experienceYears, projects, skills, strengths } from './data/constants';
+import { community, concepts, education, experiences, experienceYears, projects, skills, strengths } from './data/constants';
 import { getSource } from './data/evidence';
 import { matchByKeyword } from './data/jobMatch';
 import { glyphs } from './components/Skills/glyphs';
@@ -144,13 +144,22 @@ test('the years of experience agree with the dates of the roles', () => {
     const date = new Date(`1 ${text}`);
     return date.getFullYear() * 12 + date.getMonth();
   };
-  experiences.filter(({ role }) => role.startsWith('Software Engineer')).forEach(({ date }) => {
+  experiences.filter(({ role }) => role.startsWith('Software Engineer') && !role.includes('Intern')).forEach(({ date }) => {
     const [start, end] = date.split(' - ').map(toMonth);
     for (let month = start; month < end; month += 1) months.add(month);
   });
   expect(Math.floor(months.size / 12)).toBe(experienceYears);
   const page = fs.readFileSync(path.join(process.cwd(), 'public/index.html'), 'utf8');
   expect(page.match(/\d+\+ years of experience/g)).toEqual(Array(2).fill(`${experienceYears}+ years of experience`));
+});
+
+test('shows where I can work, and links strengths to community work', () => {
+  render(<App />);
+  expect(screen.getByText(/Open to remote across the US/)).toBeInTheDocument();
+  const section = within(document.getElementById('strengths'));
+  fireEvent.click(section.getByText('Mentoring'));
+  expect(section.getByText(community[0].organization)).toHaveAttribute('href', '#community-noor');
+  expect(document.getElementById('community-noor')).toBeInTheDocument();
 });
 
 test('the introduction shows the years of experience', () => {

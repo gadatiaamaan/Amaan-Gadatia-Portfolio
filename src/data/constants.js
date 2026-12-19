@@ -10,6 +10,8 @@ export const Bio = {
   name: "Amaan Gadatia",
   credential: "MS",
   status: "Available for new Software Engineering roles",
+  location: "Dallas-Fort Worth, Texas",
+  openTo: "Open to remote across the US, or on-site and hybrid in Dallas-Fort Worth, Chicago, and Indianapolis",
   roles: [
     "Software Engineer",
     "Java Developer",
@@ -200,6 +202,7 @@ export const concepts = [
 /*
  * Experiences section data
  * The first three highlights are always visible; the rest open with a button.
+ * `type` is shown under the dates when a role wasn't a regular full-time one.
  * `shortName` is used where other sections link to a role or school.
  * `alsoUses` links a role or project to a skill without showing an extra tag.
  */
@@ -234,6 +237,7 @@ export const experiences = [
     company: "Abraham Technologies LLC",
     shortName: "Abraham Technologies",
     date: "Dec 2023 - Dec 2025",
+    type: "Seasonal",
     highlights: [
       "Early, core member of a lean startup, working across software engineering, client relations, and business development.",
       "Worked directly with clients and senior engineers to turn project requirements into clean, reliable solutions built with React, JavaScript, Java, and SQL.",
@@ -250,7 +254,7 @@ export const experiences = [
   {
     id: "infosys",
     img: "logos/infosys.webp",
-    role: "Full-Stack Developer Intern",
+    role: "Software Engineer Intern",
     company: "Infosys Limited",
     shortName: "Infosys",
     date: "Jun 2023 - Aug 2023",
@@ -392,13 +396,13 @@ export const strengths = [
       },
       {
         name: "Leadership",
-        proof: "Led a group of interns building a full-stack platform, and led the accessibility work on an open-source app.",
-        evidence: ["infosys", "visionaid"],
+        proof: "Led a group of interns building a full-stack platform, and have led a youth community organization as president since 2023.",
+        evidence: ["infosys", "noor"],
       },
       {
         name: "Mentoring",
-        proof: "Led a group of interns, and trained people to use the platform we built.",
-        evidence: ["infosys"],
+        proof: "Built mentorship programs for a youth organization, and trained people to use the platform my intern team made.",
+        evidence: ["noor", "infosys"],
       },
     ],
   },
@@ -487,11 +491,29 @@ export const education = [
     degree: "Academic Honors Diploma",
     date: "Aug 2016 - May 2020",
     grade: "4.168 weighted GPA",
-    desc: "Ranked 24th in my class and made the Honor Roll all eight semesters.",
+    desc: "Ranked 24th in my class and made the Honor Roll all eight semesters. Placed 2nd in the state in team web design, qualifying for nationals, and 7th in SQL with Business Professionals of America.",
     topics: [
       "National Honor Society", "Business Professionals of America",
       "Pike Ambassadors", "Key Club",
     ],
+  },
+];
+
+// Community section data
+export const community = [
+  {
+    id: "noor",
+    role: "President",
+    organization: "Noor Youth Halaqa",
+    date: "Mar 2023 - Present",
+    desc: "Lead a community organization for Muslim youth. Built mentorship programs, run events and service projects, and formed partnerships with local schools and organizations.",
+  },
+  {
+    id: "gleaners",
+    role: "Volunteer",
+    organization: "Gleaners Food Bank of Indiana",
+    date: "Jun 2019 - Jul 2020",
+    desc: "Sorted and distributed groceries to families in need in the Indianapolis area.",
   },
 ];
 

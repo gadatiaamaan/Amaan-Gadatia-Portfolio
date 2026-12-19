@@ -1,4 +1,4 @@
-import { education, experiences, projects } from "./constants";
+import { community, education, experiences, projects } from "./constants";
 
 // Labels used on roles and projects that mean the same thing as a listed skill
 const ALIASES = {
@@ -48,6 +48,7 @@ export const sortByEvidence = (list) =>
 const sources = new Map([
   ...experiences.map(({ id, company, shortName }) => [id, { type: "experience", label: shortName || company, href: `#experience-${id}` }]),
   ...education.map(({ id, school, shortName }) => [id, { type: "education", label: shortName || school, href: `#education-${id}` }]),
+  ...community.map(({ id, organization }) => [id, { type: "community", label: organization, href: `#community-${id}` }]),
   ...projects.map((project) => [
     project.id,
     { type: "project", label: project.title.split(":")[0], project },

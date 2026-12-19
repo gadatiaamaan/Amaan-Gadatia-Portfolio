@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaMapMarkerAlt } from 'react-icons/fa';
 import IntroductionBgAnimation from '../IntroductionBgAnimation';
 import { Bio, credentials, metrics } from '../../data/constants';
 import { ButtonLink, imageUrl, Logo } from '../common/ui';
-import { Container, Hero, Copy, Status, Name, Role, Cursor, Summary, Credentials, Actions, Portrait, Photo, Metrics } from './IntroductionStyle';
+import { Container, Hero, Copy, Status, Name, Role, Cursor, Summary, Place, Credentials, Actions, Portrait, Photo, Metrics } from './IntroductionStyle';
 
 // Types and deletes each role in turn; shows only the first when motion is reduced
 const useTypedRole = (roles) => {
@@ -53,6 +53,10 @@ const Introduction = () => (
         </Name>
         <TypedRole />
         <Summary>{Bio.description}</Summary>
+        <Place>
+          <FaMapMarkerAlt size={16} aria-hidden="true" />
+          <span><strong>{Bio.location}.</strong> {Bio.openTo}.</span>
+        </Place>
         <Credentials>
           {credentials.map(({ id, img, title, detail }) => (
             <li key={id}>

@@ -21,6 +21,17 @@ const When = styled.p`
   padding-top: 4px;
   color: var(--muted);
   font-size: 15px;
+  span {
+    display: block;
+  }
+  @media (max-width: 820px) {
+    span {
+      display: inline;
+    }
+    span::before {
+      content: ', ';
+    }
+  }
 `;
 
 const Top = styled.div`
@@ -65,13 +76,13 @@ const Highlights = styled.ul`
 
 const ExperienceCard = ({ experience }) => {
   const [expanded, setExpanded] = useState(false);
-  const { id, img, role, company, date, highlights, skills } = experience;
+  const { id, img, role, company, date, type, highlights, skills } = experience;
   const hidden = highlights.length - ALWAYS_SHOWN;
   const shown = expanded ? highlights : highlights.slice(0, ALWAYS_SHOWN);
 
   return (
     <Card id={`experience-${id}`}>
-      <When>{date}</When>
+      <When>{date}{type && <span>{type}</span>}</When>
       <div>
         <Top>
           <Logo src={imageUrl(img)} alt="" width="56" height="56" loading="lazy" $padded={id === 'lilly'} />

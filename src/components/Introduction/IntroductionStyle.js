@@ -83,6 +83,23 @@ export const Summary = styled.p`
   font-size: 18px;
 `;
 
+export const Place = styled.p`
+  display: flex;
+  gap: 10px;
+  max-width: 62ch;
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.5;
+  svg {
+    flex: none;
+    margin-top: 4px;
+    color: var(--accent);
+  }
+  strong {
+    font-weight: 600;
+  }
+`;
+
 export const Credentials = styled.ul`
   display: flex;
   flex-wrap: wrap;

@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { concepts, education, experiences, experienceYears, projects, skills, strengths } from '../../src/data/constants.js';
+import { Bio, community, concepts, education, experiences, experienceYears, projects, skills, strengths } from '../../src/data/constants.js';
 
 // Compares a job description with the content of this site.
 // Needs ANTHROPIC_API_KEY in the Netlify environment. Without it, the page uses keyword matching.
@@ -7,10 +7,13 @@ import { concepts, education, experiences, experienceYears, projects, skills, st
 const MIN_LENGTH = 60;
 const MAX_LENGTH = 15000;
 
-const ids = [...experiences, ...education, ...projects].map(({ id }) => id);
+const ids = [...experiences, ...education, ...community, ...projects].map(({ id }) => id);
 
 const profile = JSON.stringify({
-  experience: experiences.map(({ id, role, company, date, highlights, skills: used }) => ({ id, role, company, date, highlights, skills: used })),
+  location: Bio.location,
+  openTo: Bio.openTo,
+  community,
+  experience: experiences.map(({ id, role, company, date, type, highlights, skills: used }) => ({ id, role, company, date, type, highlights, skills: used })),
   education: education.map(({ id, school, degree, date, grade, desc, topics }) => ({ id, school, degree, date, grade, desc, topics })),
   projects: projects.map(({ id, title, date, description, tags }) => ({ id, title, date, description, tags })),
   strengths: strengths.flatMap((group) => group.items),
@@ -27,7 +30,7 @@ Pick the 5 to 12 requirements in the job description that matter most for the hi
 
 Job descriptions also ask for personal strengths, such as communication or ownership. Include the ones this job stresses, at most 3, after the technical requirements, and use the facts and evidence in strengths.
 
-Amaan has ${experienceYears} years of professional software engineering experience, from Dec 2023 to Dec 2026, not counting the internship. If the job asks for years of experience, include that requirement: "match" if he has at least that many, otherwise "partial" with his actual number. For years with one tool, use the dates of the roles that list it, counting overlapping months once. Don't estimate anything else the profile doesn't state, such as work authorization, location, salary, or clearance: leave those out and don't list them as gaps.
+Amaan has ${experienceYears} years of professional software engineering experience, from Dec 2023 to Dec 2026, not counting the internship. Abraham Technologies was seasonal, so don't describe all of it as full-time. If the job asks for years of experience, include that requirement: "match" if he has at least that many, otherwise "partial" with his actual number. For years with one tool, use the dates of the roles that list it, counting overlapping months once. Don't estimate anything else the profile doesn't state, such as work authorization, salary, or clearance: leave those out and don't list them as gaps. If the job names a location or remote work, compare it with location and openTo in the summary only, not as a requirement.
 
 Then write summary: 2 or 3 sentences on why he is worth interviewing for this job, naming his most relevant evidence and the main gap if there is an important one. Refer to him as "Amaan". Write plainly, without hype.
 
