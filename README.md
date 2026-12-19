@@ -52,7 +52,14 @@ Nearly everything on the page comes from [`src/data/constants.js`](src/data/cons
 - **Leave a small project off the list:** set `unlisted: true`. It still opens from the skills and the job match.
 - **Different names for the same skill**, such as "React.js" and "React", are matched in `src/data/evidence.js`.
 
-Page titles and link previews are in `public/index.html`. If the years of experience change, update `experienceYears` and the two descriptions there. A test checks them against the dates of the roles.
+Page titles and link previews are in `public/index.html`. If the years of experience change, update `experienceYears` and the descriptions there, and the link preview. A test checks them against the dates of the roles.
+
+## Update the link preview
+
+The picture people see when the link is shared is made from [`scripts/preview.html`](scripts/preview.html).
+
+1. Edit that file, open it in Chrome, and save a 1200 by 630 screenshot of it in `public` as a JPEG.
+2. Give it a new name, such as `preview-3.jpg`, and use that name in `public/index.html`. Apps keep old previews by file name, so reusing one can show the old picture.
 
 ## Credits
 

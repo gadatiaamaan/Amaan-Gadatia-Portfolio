@@ -55,7 +55,7 @@ A list of skills is a claim. Linking each one to real work lets the reader check
 - **Keeping skill counts right.** Projects use different names for the same thing, such as "React.js" and "React". Counts are calculated from the content with a list of equivalent names, never typed in by hand.
 
 **How is it tested?**
-Fifty-five tests cover the page, including the strengths, the job match, its fallback, the skill links, and the contact form. Five more cover the function, using a stand-in for the Claude API so they are free to run. Layout was checked at five screen setups, from small phones to desktop.
+Fifty-six tests cover the page, including the strengths, the job match, its fallback, the skill links, and the contact form. Five more cover the function, using a stand-in for the Claude API so they are free to run. Layout was checked at five screen setups, from small phones to desktop.
 
 **What happens to a job description someone pastes?**
 It is sent to Anthropic's Claude for the comparison. This site doesn't store it.
@@ -70,7 +70,7 @@ CareerTracker and this portfolio use real screenshots. The other main projects u
 | | |
 |---|---|
 | **Stack** | React 18, Styled Components, Netlify Functions, Claude API, EmailJS |
-| **Tests** | 55 page tests and 5 function tests: `npm test` and `npm run test:api` |
+| **Tests** | 56 page tests and 5 function tests: `npm test` and `npm run test:api` |
 | **AI feature** | Job match, with keyword matching as a fallback |
 | **Setup** | `npm install`, then `npm start` |
 

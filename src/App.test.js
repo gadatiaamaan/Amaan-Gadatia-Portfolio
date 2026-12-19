@@ -150,7 +150,7 @@ test('the years of experience agree with the dates of the roles', () => {
   });
   expect(Math.floor(months.size / 12)).toBe(experienceYears);
   const page = fs.readFileSync(path.join(process.cwd(), 'public/index.html'), 'utf8');
-  expect(page.match(/\d+\+ years of experience/g)).toEqual(Array(2).fill(`${experienceYears}+ years of experience`));
+  expect(page.match(/\d+\+ years of experience/g)).toEqual(Array(3).fill(`${experienceYears}+ years of experience`));
 });
 
 test('every role says what type of job it was and where', () => {
@@ -169,6 +169,13 @@ test('shows where I can work, and links strengths to community work', () => {
   fireEvent.click(section.getByText('Mentoring'));
   expect(section.getByText(community[0].organization)).toHaveAttribute('href', '#community-noor');
   expect(document.getElementById('community-noor')).toBeInTheDocument();
+});
+
+test('the link preview uses an image in this project, with the right years', () => {
+  const read = (file) => fs.readFileSync(path.join(process.cwd(), file), 'utf8');
+  const image = read('public/index.html').match(/og:image" content="https:\/\/[^/]+\/([^"]+)"/)[1];
+  expect(fs.existsSync(path.join(process.cwd(), 'public', image))).toBe(true);
+  expect(read('scripts/preview.html')).toContain(`${experienceYears}+ years of experience`);
 });
 
 test('the introduction shows the years of experience', () => {
