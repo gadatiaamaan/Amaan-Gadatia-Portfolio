@@ -11,7 +11,7 @@ export const Bio = {
   credential: "MS",
   status: "Actively looking for my next Software Engineering role",
   location: "Dallas-Fort Worth, Texas",
-  openTo: "Open to remote across the US, or on-site and hybrid in Dallas-Fort Worth (my home base), Chicago, and Indianapolis",
+  openTo: "Based in Dallas-Fort Worth. Open to remote across the US, or on-site and hybrid in DFW, Chicago, and Indianapolis",
   roles: [
     "Software Engineer",
     "Java Developer",
