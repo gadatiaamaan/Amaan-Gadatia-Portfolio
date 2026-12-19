@@ -10,7 +10,7 @@ export const Bio = {
   name: "Amaan Gadatia",
   credential: "MS",
   status: "Actively looking for my next software role",
-  location: "Dallas, TX",
+  location: "Plano, TX",
   openTo: "Open to remote across the US, or on-site and hybrid in DFW, Chicago, and Indianapolis",
   roles: [
     "Software Engineer",
