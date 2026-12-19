@@ -304,7 +304,7 @@ export const experiences = [
     shortName: "Eli Lilly",
     date: "Jun 2019 - Jul 2020",
     type: "Co-op",
-    setting: "Indianapolis, IN",
+    setting: "On-site in Indianapolis, IN",
     highlights: [
       "Built and managed the Contracting Department web page.",
       "Kept clientele, vendor, and contract information current in the department's tracking database.",
