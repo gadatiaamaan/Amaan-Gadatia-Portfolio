@@ -1,4 +1,4 @@
-import { concepts, skills, strengths } from "./constants";
+import { concepts, experienceYears, skills, strengths } from "./constants";
 import { getEvidence } from "./evidence";
 
 // Keyword matching that runs in the browser. It is used when the AI match is unavailable.
@@ -83,8 +83,22 @@ const NOT_LISTED = [
   "RabbitMQ", "Kotlin", "Swift", "Scala", "Rust", "Golang", "Ruby", "PHP", "C#", ".NET",
 ];
 
+// The most years of experience a job asks for. "3-5 years" counts as 3. Other uses of
+// "years", such as a company's age, don't have words about experience close by.
+const YEARS = /(?<![\w.])(\d{1,2})\s*(?:\+|(?:-|–|to)\s*\d{1,2}\+?)?\s*(?:or more )?(?:years?|yrs?)(?![\w])['’]?(?=[^.\n]{0,60}(?:experience|building|developing|programming|software engineering|coding))/gi;
+const yearsAsked = (text) => Math.max(0, ...[...text.matchAll(YEARS)].map(([, years]) => Number(years)));
+
 export const matchByKeyword = (text) => {
   const requirements = [];
+  const years = yearsAsked(text);
+  if (years > 0) {
+    requirements.push({
+      requirement: `${years}+ years of experience`,
+      status: years <= experienceYears ? "match" : "partial",
+      evidence: ["usaa", "abraham"],
+      note: `${experienceYears} years in software engineering roles, plus an internship.`,
+    });
+  }
   BACKGROUND.forEach(([requirement, pattern, evidence]) => {
     if (pattern.test(text)) requirements.push({ requirement, status: "match", evidence, note: "" });
   });

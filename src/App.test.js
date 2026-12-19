@@ -3,7 +3,7 @@ import path from 'path';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import emailjs from '@emailjs/browser';
 import App from './App';
-import { concepts, education, experiences, projects, skills, strengths } from './data/constants';
+import { concepts, education, experiences, experienceYears, projects, skills, strengths } from './data/constants';
 import { getSource } from './data/evidence';
 import { matchByKeyword } from './data/jobMatch';
 import { glyphs } from './components/Skills/glyphs';
@@ -136,6 +136,38 @@ test('keyword match finds strengths, but not everyday uses of the words', () => 
     const phrase = { Communication: 'communication skills', Leadership: 'leadership skills', Ownership: 'sense of ownership', Creativity: 'creative thinking', Dependability: 'dependable engineer', Initiative: 'takes initiative' }[name] || name;
     expect([name, names(phrase).includes(name)]).toEqual([name, true]);
   });
+});
+
+test('the years of experience agree with the dates of the roles', () => {
+  const months = new Set();
+  const toMonth = (text) => {
+    const date = new Date(`1 ${text}`);
+    return date.getFullYear() * 12 + date.getMonth();
+  };
+  experiences.filter(({ role }) => role.startsWith('Software Engineer')).forEach(({ date }) => {
+    const [start, end] = date.split(' - ').map(toMonth);
+    for (let month = start; month < end; month += 1) months.add(month);
+  });
+  expect(Math.floor(months.size / 12)).toBe(experienceYears);
+  const page = fs.readFileSync(path.join(process.cwd(), 'public/index.html'), 'utf8');
+  expect(page.match(/\d+ years of experience/g)).toEqual(Array(2).fill(`${experienceYears} years of experience`));
+});
+
+test('the introduction shows the years of experience', () => {
+  render(<App />);
+  expect(within(document.getElementById('aboutme')).getByText(/^3 years building production software/)).toBeInTheDocument();
+});
+
+test.each([
+  ['2+ years building production services in Java', '2+ years of experience', 'match'],
+  ['3-5 years of professional experience', '3+ years of experience', 'match'],
+  ['Minimum 3 years’ experience', '3+ years of experience', 'match'],
+  ['5+ years of software engineering experience, 2+ years of experience with Java', '5+ years of experience', 'partial'],
+  ['For 50 years we have served our members.', undefined, undefined],
+  ['Founded 10 years ago. Experience with Java.', undefined, undefined],
+])('keyword match compares years in "%s"', (text, requirement, status) => {
+  const found = matchByKeyword(text).requirements.find((item) => /years of experience/.test(item.requirement));
+  expect([found?.requirement, found?.status]).toEqual([requirement, status]);
 });
 
 test.each([

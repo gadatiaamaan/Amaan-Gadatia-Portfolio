@@ -1,6 +1,10 @@
 // All of the site's content. Image paths are relative to public/images.
 // Keep this file free of imports: the job match function in netlify/functions reads it too.
 
+// Years in software engineering roles, counting overlapping months once and leaving out
+// the internship. A test checks this against the dates in `experiences`.
+export const experienceYears = 3;
+
 // Bio information for the personal portfolio website
 export const Bio = {
   name: "Amaan Gadatia",
@@ -13,6 +17,7 @@ export const Bio = {
     "AI Enthusiast",
     "Problem Solver",
   ],
+  headline: `${experienceYears} years building production software with Java, React, and SQL`,
   description:
     "I built high-volume payment systems at USAA while earning a Master's in AI from Georgia Tech with a 4.0. Now I'm looking for a team that needs dependable backend and full-stack engineering, and someone who can put AI to work in real products.",
   resume:

@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { concepts, education, experiences, projects, skills, strengths } from '../../src/data/constants.js';
+import { concepts, education, experiences, experienceYears, projects, skills, strengths } from '../../src/data/constants.js';
 
 // Compares a job description with the content of this site.
 // Needs ANTHROPIC_API_KEY in the Netlify environment. Without it, the page uses keyword matching.
@@ -27,7 +27,7 @@ Pick the 5 to 12 requirements in the job description that matter most for the hi
 
 Job descriptions also ask for personal strengths, such as communication or ownership. Include the ones this job stresses, at most 3, after the technical requirements, and use the facts and evidence in strengths.
 
-Work out years of experience from the dates of the software engineering roles, counting overlapping months once. Don't estimate anything else the profile doesn't state, such as work authorization, location, salary, or clearance: leave those out and don't list them as gaps.
+Amaan has ${experienceYears} years of professional software engineering experience, from Dec 2023 to Dec 2026, not counting the internship. If the job asks for years of experience, include that requirement: "match" if he has at least that many, otherwise "partial" with his actual number. For years with one tool, use the dates of the roles that list it, counting overlapping months once. Don't estimate anything else the profile doesn't state, such as work authorization, location, salary, or clearance: leave those out and don't list them as gaps.
 
 Then write summary: 2 or 3 sentences on why he is worth interviewing for this job, naming his most relevant evidence and the main gap if there is an important one. Refer to him as "Amaan". Write plainly, without hype.
 

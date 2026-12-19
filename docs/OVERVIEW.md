@@ -32,7 +32,7 @@ A **React 18** single-page app styled with **Styled Components**, hosted on **Ne
 
 | Section | What it shows |
 |---|---|
-| **Introduction** | Current focus, degree and certificate, and headline results |
+| **Introduction** | Years of experience, current focus, degree and certificate, and headline results |
 | **Experience** | Roles with their results and technologies |
 | **Education** | Georgia Tech, Oxford, and earlier study |
 | **Projects** | Four main projects with images, and a short list of others that expands. Select any for details |
@@ -54,7 +54,7 @@ A list of skills is a claim. Linking each one to real work lets the reader check
 - **Keeping skill counts right.** Projects use different names for the same thing, such as "React.js" and "React". Counts are calculated from the content with a list of equivalent names, never typed in by hand.
 
 **How is it tested?**
-Forty-five tests cover the page, including the strengths, the job match, its fallback, the skill links, and the contact form. Five more cover the function, using a stand-in for the Claude API so they are free to run. Layout was checked at five screen setups, from small phones to desktop.
+Fifty-three tests cover the page, including the strengths, the job match, its fallback, the skill links, and the contact form. Five more cover the function, using a stand-in for the Claude API so they are free to run. Layout was checked at five screen setups, from small phones to desktop.
 
 **What happens to a job description someone pastes?**
 It is sent to Anthropic's Claude for the comparison. This site doesn't store it.
@@ -69,7 +69,7 @@ CareerTracker and this portfolio use real screenshots. The other main projects u
 | | |
 |---|---|
 | **Stack** | React 18, Styled Components, Netlify Functions, Claude API, EmailJS |
-| **Tests** | 45 page tests and 5 function tests: `npm test` and `npm run test:api` |
+| **Tests** | 53 page tests and 5 function tests: `npm test` and `npm run test:api` |
 | **AI feature** | Job match, with keyword matching as a fallback |
 | **Setup** | `npm install`, then `npm start` |
 

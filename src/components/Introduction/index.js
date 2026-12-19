@@ -3,7 +3,7 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import IntroductionBgAnimation from '../IntroductionBgAnimation';
 import { Bio, credentials, metrics } from '../../data/constants';
 import { ButtonLink, imageUrl, Logo } from '../common/ui';
-import { Container, Hero, Copy, Status, Name, Role, Cursor, Summary, Credentials, Actions, Portrait, Photo, Metrics } from './IntroductionStyle';
+import { Container, Hero, Copy, Status, Name, Role, Headline, Cursor, Summary, Credentials, Actions, Portrait, Photo, Metrics } from './IntroductionStyle';
 
 // Types and deletes each role in turn; shows only the first when motion is reduced
 const useTypedRole = (roles) => {
@@ -52,6 +52,7 @@ const Introduction = () => (
           {Bio.name}, {Bio.credential}
         </Name>
         <TypedRole />
+        <Headline>{Bio.headline}</Headline>
         <Summary>{Bio.description}</Summary>
         <Credentials>
           {credentials.map(({ id, img, title, detail }) => (

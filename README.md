@@ -52,7 +52,7 @@ Nearly everything on the page comes from [`src/data/constants.js`](src/data/cons
 - **Leave a small project off the list:** set `unlisted: true`. It still opens from the skills and the job match.
 - **Different names for the same skill**, such as "React.js" and "React", are matched in `src/data/evidence.js`.
 
-Page titles and link previews are in `public/index.html`.
+Page titles and link previews are in `public/index.html`. If the years of experience change, update `experienceYears` and the two descriptions there. A test checks them against the dates of the roles.
 
 ## Credits
 

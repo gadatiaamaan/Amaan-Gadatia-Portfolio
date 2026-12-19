@@ -76,6 +76,14 @@ export const Cursor = styled.span`
   animation: ${blink} 1.1s steps(1) infinite;
 `;
 
+export const Headline = styled.p`
+  margin-top: 8px;
+  font-size: clamp(19px, 2.2vw, 22px);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+`;
+
 export const Summary = styled.p`
   max-width: 56ch;
   margin-top: 14px;
