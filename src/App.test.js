@@ -150,12 +150,13 @@ test('the years of experience agree with the dates of the roles', () => {
   });
   expect(Math.floor(months.size / 12)).toBe(experienceYears);
   const page = fs.readFileSync(path.join(process.cwd(), 'public/index.html'), 'utf8');
-  expect(page.match(/\d+ years of experience/g)).toEqual(Array(2).fill(`${experienceYears} years of experience`));
+  expect(page.match(/\d+\+ years of experience/g)).toEqual(Array(2).fill(`${experienceYears}+ years of experience`));
 });
 
 test('the introduction shows the years of experience', () => {
   render(<App />);
-  expect(within(document.getElementById('aboutme')).getByText(/^3 years building production software/)).toBeInTheDocument();
+  expect(within(document.getElementById('aboutme')).getByText('3+ years')).toBeInTheDocument();
+  expect(within(document.getElementById('aboutme')).getByText(/^I have 3\+ years of experience/)).toBeInTheDocument();
 });
 
 test.each([

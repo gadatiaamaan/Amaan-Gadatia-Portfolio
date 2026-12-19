@@ -2,7 +2,7 @@
 // Keep this file free of imports: the job match function in netlify/functions reads it too.
 
 // Years in software engineering roles, counting overlapping months once and leaving out
-// the internship. A test checks this against the dates in `experiences`.
+// the internship, which is why the page says "3+". A test checks this against the dates in `experiences`.
 export const experienceYears = 3;
 
 // Bio information for the personal portfolio website
@@ -17,9 +17,8 @@ export const Bio = {
     "AI Enthusiast",
     "Problem Solver",
   ],
-  headline: `${experienceYears} years building production software with Java, React, and SQL`,
   description:
-    "I built high-volume payment systems at USAA while earning a Master's in AI from Georgia Tech with a 4.0. Now I'm looking for a team that needs dependable backend and full-stack engineering, and someone who can put AI to work in real products.",
+    `I have ${experienceYears}+ years of experience in software engineering, and built high-volume payment systems at USAA while earning a Master's in AI from Georgia Tech with a 4.0. Now I'm looking for a team that needs dependable backend and full-stack engineering, and someone who can put AI to work in real products.`,
   resume:
     "https://drive.google.com/file/d/1QPB5aedQHpH3f2RKxg2EQ3bDlRSEoljK/view?usp=sharing",
   linkedin: "https://www.linkedin.com/in/amaangadatia/",
@@ -34,6 +33,7 @@ export const credentials = [
 
 // Headline numbers shown under the introduction
 export const metrics = [
+  { value: `${experienceYears}+ years`, label: "building production software with Java, React, and SQL" },
   { value: "$58B+", label: "in annual insurance payments run through systems I supported at USAA" },
   { value: "3–5K", label: "transactions per second through event-driven services I built" },
   { value: "~70%", label: "lower system latency after observability and alerting work" },
