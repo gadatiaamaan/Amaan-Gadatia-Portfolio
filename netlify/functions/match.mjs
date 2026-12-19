@@ -13,7 +13,7 @@ const profile = JSON.stringify({
   location: Bio.location,
   openTo: Bio.openTo,
   community,
-  experience: experiences.map(({ id, role, company, date, type, highlights, skills: used }) => ({ id, role, company, date, type, highlights, skills: used })),
+  experience: experiences.map(({ id, role, company, date, type, setting, highlights, skills: used }) => ({ id, role, company, date, type, setting, highlights, skills: used })),
   education: education.map(({ id, school, degree, date, grade, desc, topics }) => ({ id, school, degree, date, grade, desc, topics })),
   projects: projects.map(({ id, title, date, description, tags }) => ({ id, title, date, description, tags })),
   strengths: strengths.flatMap((group) => group.items),

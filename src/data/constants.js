@@ -9,9 +9,9 @@ export const experienceYears = 3;
 export const Bio = {
   name: "Amaan Gadatia",
   credential: "MS",
-  status: "Actively looking for my next Software Engineering role",
-  location: "Dallas-Fort Worth, Texas",
-  openTo: "Based in Dallas-Fort Worth. Open to remote across the US, or on-site and hybrid in DFW, Chicago, and Indianapolis",
+  status: "Actively looking for my next software role",
+  location: "Dallas, TX",
+  openTo: "Open to remote across the US, or on-site and hybrid in DFW, Chicago, and Indianapolis",
   roles: [
     "Software Engineer",
     "Java Developer",
@@ -202,7 +202,7 @@ export const concepts = [
 /*
  * Experiences section data
  * The first three highlights are always visible; the rest open with a button.
- * `type` is shown under the dates when a role wasn't a regular full-time one.
+ * `type` and `setting` are shown under the dates.
  * `shortName` is used where other sections link to a role or school.
  * `alsoUses` links a role or project to a skill without showing an extra tag.
  */
@@ -213,6 +213,8 @@ export const experiences = [
     role: "Software Engineer",
     company: "USAA",
     date: "May 2024 - Dec 2026",
+    type: "Full-time",
+    setting: "On-site in Plano, TX",
     highlights: [
       "Engineered and maintained core payment platforms in the Source-to-Pay & Treasury organization, supporting systems that process $58B+ in annual Life and P&C insurance disbursements.",
       "Designed and built event-driven microservices and web interfaces with Java, Spring Boot, Kafka, SQL, and React, handling 3–5K transactions per second with high availability and fault tolerance.",
@@ -238,6 +240,7 @@ export const experiences = [
     shortName: "Abraham Technologies",
     date: "Dec 2023 - Dec 2025",
     type: "Seasonal",
+    setting: "Remote",
     highlights: [
       "Early, core member of a lean startup, working across software engineering, client relations, and business development.",
       "Worked directly with clients and senior engineers to turn project requirements into clean, reliable solutions built with React, JavaScript, Java, and SQL.",
@@ -258,6 +261,8 @@ export const experiences = [
     company: "Infosys Limited",
     shortName: "Infosys",
     date: "Jun 2023 - Aug 2023",
+    type: "Internship",
+    setting: "On-site in Indianapolis, IN",
     highlights: [
       "Led a group of interns building the NoCode Platform, a full-stack web application, and contributed to both the front end and back end.",
       "Designed and implemented a drag-and-drop page builder, dynamic form builder, and style builder with React, Redux, and Bootstrap.",
@@ -278,6 +283,8 @@ export const experiences = [
     company: "Indiana University - University Information Technology Services",
     shortName: "Indiana University",
     date: "Sept 2022 - May 2023",
+    type: "Part-time",
+    setting: "Hybrid in Indianapolis, IN",
     highlights: [
       "Delivered tier 1 technical support to students, faculty, and staff by phone, email, chat, and walk-in.",
       "Resolved issues across desktop, mobile, central systems, and campus networking.",
@@ -296,6 +303,8 @@ export const experiences = [
     company: "Eli Lilly and Company",
     shortName: "Eli Lilly",
     date: "Jun 2019 - Jul 2020",
+    type: "Co-op",
+    setting: "Indianapolis, IN",
     highlights: [
       "Built and managed the Contracting Department web page.",
       "Kept clientele, vendor, and contract information current in the department's tracking database.",

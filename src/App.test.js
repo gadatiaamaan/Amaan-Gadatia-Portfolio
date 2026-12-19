@@ -153,6 +153,15 @@ test('the years of experience agree with the dates of the roles', () => {
   expect(page.match(/\d+\+ years of experience/g)).toEqual(Array(2).fill(`${experienceYears}+ years of experience`));
 });
 
+test('every role says what type of job it was and where', () => {
+  render(<App />);
+  experiences.forEach(({ id, type, setting }) => {
+    const card = within(document.getElementById(`experience-${id}`));
+    expect(card.getByText(type)).toBeInTheDocument();
+    expect(card.getByText(setting)).toBeInTheDocument();
+  });
+});
+
 test('shows where I can work, and links strengths to community work', () => {
   render(<App />);
   expect(screen.getByText(/Open to remote across the US/)).toBeInTheDocument();

@@ -60,6 +60,19 @@ export const Status = styled.div`
   }
 `;
 
+export const Place = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 8px;
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+  svg {
+    color: var(--accent);
+  }
+`;
+
 export const Name = styled.h1`
   margin-top: 22px;
   font-size: clamp(40px, 6.2vw, 68px);

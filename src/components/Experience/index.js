@@ -7,7 +7,7 @@ const Experience = () => (
   <Section id="experience">
     <SectionTitle>Experience</SectionTitle>
     <SectionIntro>
-      I build scalable, mission-critical systems, and I take on more ownership with every role. I'm actively seeking my next Software Engineering opportunity.
+      I build scalable, mission-critical systems, and I take on more ownership with every role. I'm actively looking for my next software role.
     </SectionIntro>
     {experiences.map((experience) => (
       <ExperienceCard key={experience.id} experience={experience} />
