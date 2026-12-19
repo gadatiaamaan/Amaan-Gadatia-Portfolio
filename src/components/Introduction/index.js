@@ -49,8 +49,7 @@ const Introduction = () => (
       <Copy>
         <Status>
           <strong>{Bio.status}</strong>
-          <p>{Bio.openTo}.</p>
-          <a href="#contactme">Contact me about a role</a>
+          <p>{Bio.openTo}. <a href="#contactme">Contact me</a></p>
         </Status>
         <Name>
           {Bio.name}, {Bio.credential}

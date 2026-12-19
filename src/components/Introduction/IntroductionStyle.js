@@ -3,7 +3,7 @@ import styled, { keyframes } from 'styled-components';
 export const Container = styled.section`
   max-width: 1160px;
   margin: 0 auto;
-  padding: 40px 24px 0;
+  padding: 52px 24px 0;
   @media (max-width: 700px) {
     padding: 32px 18px 0;
   }
@@ -28,52 +28,35 @@ export const Copy = styled.div`
   min-width: 0;
 `;
 
-const pulse = keyframes`
-  70%, 100% { box-shadow: 0 0 0 9px transparent; }
-`;
-
-// The job search banner, the first thing on the page
 export const Status = styled.div`
   position: relative;
-  max-width: 620px;
-  padding: 16px 20px 16px 44px;
-  border: 1px solid var(--good);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--good) 9%, var(--bg));
+  max-width: 600px;
+  padding-left: 22px;
   font-size: 16px;
   line-height: 1.5;
   &::before {
     content: '';
     position: absolute;
-    top: 24px;
-    left: 20px;
-    width: 11px;
-    height: 11px;
+    top: 8px;
+    left: 0;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: var(--good);
-    box-shadow: 0 0 0 0 var(--good);
-    animation: ${pulse} 2s ease-out infinite;
   }
   strong {
     display: block;
-    font-family: var(--heading);
-    font-size: clamp(19px, 2vw, 21px);
-    font-weight: 700;
-    line-height: 1.3;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.45;
   }
   p {
-    margin-top: 4px;
+    color: var(--muted);
   }
   a {
-    display: inline-block;
-    margin-top: 6px;
-    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
     text-underline-offset: 4px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    &::before {
-      animation: none;
-    }
   }
 `;
 
