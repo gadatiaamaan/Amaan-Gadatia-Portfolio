@@ -9,9 +9,9 @@ export const experienceYears = 3;
 export const Bio = {
   name: "Amaan Gadatia",
   credential: "MS",
-  status: "Available for new Software Engineering roles",
+  status: "Actively looking for my next Software Engineering role",
   location: "Dallas-Fort Worth, Texas",
-  openTo: "Open to remote across the US, or on-site and hybrid in Dallas-Fort Worth, Chicago, and Indianapolis",
+  openTo: "Open to remote across the US, or on-site and hybrid in Dallas-Fort Worth (my home base), Chicago, and Indianapolis",
   roles: [
     "Software Engineer",
     "Java Developer",
