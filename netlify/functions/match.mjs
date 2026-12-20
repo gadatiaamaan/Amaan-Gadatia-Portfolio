@@ -11,6 +11,7 @@ const ids = [...experiences, ...education, ...community, ...projects].map(({ id 
 
 const profile = JSON.stringify({
   location: Bio.location,
+  workAuthorization: Bio.workAuthorization,
   openTo: Bio.openTo,
   community,
   experience: experiences.map(({ id, role, company, date, type, setting, highlights, skills: used }) => ({ id, role, company, date, type, setting, highlights, skills: used })),
@@ -30,7 +31,7 @@ Pick the 5 to 12 requirements in the job description that matter most for the hi
 
 Job descriptions also ask for personal strengths, such as communication or ownership. Include the ones this job stresses, at most 3, after the technical requirements, and use the facts and evidence in strengths.
 
-Amaan has ${experienceYears} years of professional software engineering experience, from Dec 2023 to Dec 2026, not counting the internship. Abraham Technologies was seasonal, so don't describe all of it as full-time. If the job asks for years of experience, include that requirement: "match" if he has at least that many, otherwise "partial" with his actual number. For years with one tool, use the dates of the roles that list it, counting overlapping months once. Don't estimate anything else the profile doesn't state, such as work authorization, salary, or clearance: leave those out and don't list them as gaps. If the job names a location or remote work, compare it with location and openTo in the summary only, not as a requirement.
+Amaan has ${experienceYears} years of professional software engineering experience, from Dec 2023 to Dec 2026, not counting the internship. Abraham Technologies was seasonal, so don't describe all of it as full-time. If the job asks for years of experience, include that requirement: "match" if he has at least that many, otherwise "partial" with his actual number. For years with one tool, use the dates of the roles that list it, counting overlapping months once. Don't estimate anything else the profile doesn't state, such as salary or an existing security clearance: leave those out and don't list them as gaps. If the job names a location, remote work, or work authorization, compare it with location, openTo, and workAuthorization in the summary only, not as a requirement. Amaan needs no visa sponsorship in the US.
 
 Then write summary: 2 or 3 sentences on why he is worth interviewing for this job, naming his most relevant evidence and the main gap if there is an important one. Refer to him as "Amaan". Write plainly, without hype.
 

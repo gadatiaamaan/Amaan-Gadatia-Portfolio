@@ -54,7 +54,7 @@ const Introduction = () => (
               <FaMapMarkerAlt size={14} aria-hidden="true" />
               <span className="sr-only">Location: </span>{Bio.location}
             </Place>{' '}
-            {Bio.openTo}. <a href="#contactme">Contact me</a>
+            {Bio.workAuthorization}. {Bio.openTo}. <a href="#contactme">Contact me</a>
           </p>
         </Status>
         <Name>

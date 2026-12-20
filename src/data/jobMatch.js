@@ -1,4 +1,4 @@
-import { concepts, experienceYears, skills, strengths } from "./constants";
+import { Bio, concepts, experienceYears, skills, strengths } from "./constants";
 import { getEvidence } from "./evidence";
 
 // Keyword matching that runs in the browser. It is used when the AI match is unavailable.
@@ -88,6 +88,8 @@ const NOT_LISTED = [
 const YEARS = /(?<![\w.])(\d{1,2})\s*(?:\+|(?:-|–|to)\s*\d{1,2}\+?)?\s*(?:or more )?(?:years?|yrs?)(?![\w])['’]?(?=[^.\n]{0,60}(?:experience|building|developing|programming|software engineering|coding))/gi;
 const yearsAsked = (text) => Math.max(0, ...[...text.matchAll(YEARS)].map(([, years]) => Number(years)));
 
+const WORK_AUTHORIZATION = word("work authorization|(?:legally )?authorized to work|eligible to work|(?:visa|immigration|without|require|provide|offer) sponsorship|(?:US|U\\.S\\.|United States) citizen(?:s|ship)?");
+
 export const matchByKeyword = (text) => {
   const requirements = [];
   const years = yearsAsked(text);
@@ -98,6 +100,9 @@ export const matchByKeyword = (text) => {
       evidence: ["usaa", "abraham"],
       note: `${experienceYears} years in software engineering roles, plus an internship.`,
     });
+  }
+  if (WORK_AUTHORIZATION.test(text)) {
+    requirements.push({ requirement: "US work authorization", status: "match", evidence: [], note: `${Bio.workAuthorization}, so no sponsorship is needed.` });
   }
   BACKGROUND.forEach(([requirement, pattern, evidence]) => {
     if (pattern.test(text)) requirements.push({ requirement, status: "match", evidence, note: "" });

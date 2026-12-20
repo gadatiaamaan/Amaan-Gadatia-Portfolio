@@ -162,9 +162,19 @@ test('every role says what type of job it was and where', () => {
   });
 });
 
+test.each([
+  ['Must be authorized to work in the US without sponsorship', true],
+  ['U.S. citizenship required', true],
+  ['We do not provide sponsorship', true],
+  ['A good corporate citizen that funds event sponsorship', false],
+])('keyword match checks work authorization in "%s"', (text, expected) => {
+  const found = matchByKeyword(text).requirements.some(({ requirement, status }) => requirement === 'US work authorization' && status === 'match');
+  expect(found).toBe(expected);
+});
+
 test('shows where I can work, and links strengths to community work', () => {
   render(<App />);
-  expect(screen.getByText(/Open to remote across the US/)).toBeInTheDocument();
+  expect(screen.getByText(/US citizen\. Open to remote across the US/)).toBeInTheDocument();
   const section = within(document.getElementById('strengths'));
   fireEvent.click(section.getByText('Mentoring'));
   expect(section.getByText(community[0].organization)).toHaveAttribute('href', '#community-noor');

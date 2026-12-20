@@ -11,6 +11,7 @@ export const Bio = {
   credential: "MS",
   status: "Actively looking for my next software role",
   location: "Plano, TX",
+  workAuthorization: "US citizen",
   openTo: "Open to remote across the US, or on-site and hybrid in DFW, Chicago, and Indianapolis",
   roles: [
     "Software Engineer",
