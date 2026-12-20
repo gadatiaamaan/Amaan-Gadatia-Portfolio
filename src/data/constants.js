@@ -561,7 +561,7 @@ export const projects = [
     ],
     category: "Full-Stack",
     github: "https://github.com/gadatiaamaan/MyCareerTrack",
-    webapp: "",
+    webapp: "https://mycareertrack.netlify.app",
   },
   {
     id: "visionaid",
