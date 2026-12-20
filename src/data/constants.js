@@ -522,7 +522,7 @@ export const community = [
     id: "gleaners",
     role: "Volunteer",
     organization: "Gleaners Food Bank of Indiana",
-    date: "Jun 2019 - Jul 2020",
+    date: "Jul 2019 - Jun 2020",
     desc: "Sorted and distributed groceries to families in need in the Indianapolis area.",
   },
 ];
