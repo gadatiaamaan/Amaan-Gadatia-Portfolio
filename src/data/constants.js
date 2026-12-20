@@ -23,7 +23,7 @@ export const Bio = {
   description:
     `I have ${experienceYears}+ years of experience in software engineering, and built high-volume payment systems at USAA while earning a Master's in AI from Georgia Tech with a 4.0. Now I'm looking for a team that needs dependable backend and full-stack engineering, and someone who can put AI to work in real products.`,
   resume:
-    "https://drive.google.com/file/d/1QPB5aedQHpH3f2RKxg2EQ3bDlRSEoljK/view?usp=sharing",
+    "https://drive.google.com/file/d/1J778LqTU3oIBkRvtxl5fRYvtpd7Fiwjv/view?usp=sharing",
   linkedin: "https://www.linkedin.com/in/amaangadatia/",
   github: "https://github.com/gadatiaamaan",
 };
