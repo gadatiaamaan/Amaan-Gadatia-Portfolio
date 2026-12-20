@@ -63,6 +63,20 @@ test('lists a few more projects at first, and the rest when asked', () => {
   expect(section.queryByText('N-Queens')).not.toBeInTheDocument();
 });
 
+test('experience starts shorter on phones, and one button shows the rest', () => {
+  const original = window.matchMedia;
+  window.matchMedia = (query) => ({ matches: query.includes('max-width'), addEventListener() {}, removeEventListener() {} });
+  render(<App />);
+  window.matchMedia = original;
+  const { highlights, skills: used, id } = experiences[0];
+  const card = within(document.getElementById(`experience-${id}`));
+  expect(card.getByText(highlights[1])).toBeInTheDocument();
+  expect(card.queryByText(highlights[2])).not.toBeInTheDocument();
+  expect(card.queryByText(used[6])).not.toBeInTheDocument();
+  fireEvent.click(card.getByRole('button', { name: /^Show more/ }));
+  [...highlights, ...used].forEach((text) => expect(card.getByText(text)).toBeInTheDocument());
+});
+
 test('a project left out of the list still opens from its skill', () => {
   render(<App />);
   fireEvent.click(within(document.getElementById('skills')).getByText('C'));

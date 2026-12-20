@@ -1,3 +1,32 @@
+/* Arial resized to match each web font, so nothing moves when the real fonts finish loading */
+@font-face {
+  font-family: 'Heading Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 700;
+  size-adjust: 90.9%;
+  ascent-override: 102.3%;
+  descent-override: 29.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Body Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400 500;
+  size-adjust: 101.9%;
+  ascent-override: 95.2%;
+  descent-override: 24.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Body Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 700;
+  size-adjust: 97.5%;
+  ascent-override: 99.5%;
+  descent-override: 25.6%;
+  line-gap-override: 0%;
+}
+
 /* Theme colors. Every component reads these variables. */
 :root {
   --bg: #12111a;
@@ -11,8 +40,8 @@
   --accent: #b99af5;
   --good: #4ade80;
   --bad: #fda4a4;
-  --heading: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
-  --body: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --heading: 'Bricolage Grotesque', 'Heading Fallback', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Instrument Sans', 'Body Fallback', 'Helvetica Neue', Arial, sans-serif;
   color-scheme: dark;
 }
 

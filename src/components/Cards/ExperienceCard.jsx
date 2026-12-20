@@ -1,8 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import { imageUrl, Logo, Tag, TagList, TextButton } from '../common/ui';
 
 const ALWAYS_SHOWN = 3;
+// Phones start shorter, so the projects are closer. One button shows the rest.
+const PHONE = '(max-width: 700px)';
+const PHONE_LIMITS = { recent: { highlights: 2, skills: 6 }, earlier: { highlights: 1, skills: 4 } };
+
+const usePhone = () => {
+  const [phone, setPhone] = useState(() => Boolean(window.matchMedia?.(PHONE).matches));
+  useEffect(() => {
+    const query = window.matchMedia?.(PHONE);
+    if (!query?.addEventListener) return undefined;
+    const update = () => setPhone(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  return phone;
+};
 
 const Card = styled.article`
   display: grid;
@@ -74,11 +89,22 @@ const Highlights = styled.ul`
   }
 `;
 
-const ExperienceCard = ({ experience }) => {
+const ExperienceCard = ({ experience, earlier = false }) => {
   const [expanded, setExpanded] = useState(false);
   const { id, img, role, company, date, type, setting, highlights, skills } = experience;
-  const hidden = highlights.length - ALWAYS_SHOWN;
-  const shown = expanded ? highlights : highlights.slice(0, ALWAYS_SHOWN);
+  const phone = usePhone();
+  const phoneLimits = earlier ? PHONE_LIMITS.earlier : PHONE_LIMITS.recent;
+  const limit = phone ? phoneLimits.highlights : ALWAYS_SHOWN;
+  const hidden = highlights.length - limit;
+  const shown = expanded ? highlights : highlights.slice(0, limit);
+  const shownSkills = phone && !expanded ? skills.slice(0, phoneLimits.skills) : skills;
+  const moreLabel = phone ? 'Show more' : `Show ${hidden} more`;
+  const toggle = (hidden > 0 || (phone && skills.length > phoneLimits.skills)) && (
+    <TextButton type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+      {expanded ? 'Show less' : moreLabel}
+      <span className="sr-only"> about {company}</span>
+    </TextButton>
+  );
 
   return (
     <Card id={`experience-${id}`}>
@@ -96,17 +122,13 @@ const ExperienceCard = ({ experience }) => {
             <li key={text}>{text}</li>
           ))}
         </Highlights>
-        {hidden > 0 && (
-          <TextButton type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-            {expanded ? 'Show less' : `Show ${hidden} more`}
-            <span className="sr-only"> about {company}</span>
-          </TextButton>
-        )}
-        <TagList style={{ marginTop: hidden > 0 ? 12 : 18 }} aria-label={`Skills used at ${company}`}>
-          {skills.map((skill) => (
+        {!phone && toggle}
+        <TagList style={{ marginTop: toggle && !phone ? 12 : 18 }} aria-label={`Skills used at ${company}`}>
+          {shownSkills.map((skill) => (
             <Tag key={skill}>{skill}</Tag>
           ))}
         </TagList>
+        {phone && toggle}
       </div>
     </Card>
   );
