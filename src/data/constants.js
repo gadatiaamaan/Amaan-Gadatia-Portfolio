@@ -564,6 +564,31 @@ export const projects = [
     webapp: "https://mycareertrack.netlify.app",
   },
   {
+    id: "steadyhook",
+    highlighted: true,
+    title: "SteadyHook: Reliable Webhook Delivery",
+    date: "2026",
+    summary:
+      "An open-source service that delivers messages between apps and keeps trying until they arrive, even when an app or one of its own servers goes down.",
+    description:
+      "Apps tell each other about events with small messages called webhooks, and those are often lost when the receiving app is down. SteadyHook saves each one first, then keeps trying until it arrives. Built with Java 21, Spring Boot, Kafka, and PostgreSQL, with a live React dashboard. A broken app is paused without slowing down the others, and every message is signed. In crash tests that killed a server or Kafka partway through 20,000 deliveries, every message still arrived. On one laptop it delivers about 800 to 1,000 messages per second. Backed by 63 server tests, 16 of them against real PostgreSQL and Kafka, with Prometheus and Grafana for monitoring.",
+    image: "projects/steadyhook.webp",
+    gallery: [
+      { image: "projects/steadyhook-endpoints.webp", caption: "One app is paused while the other keeps receiving" },
+    ],
+    tags: [
+      "Java", "Spring Boot", "Apache Kafka", "PostgreSQL", "React.js", "TypeScript",
+      "Docker", "Distributed Systems", "Prometheus", "Grafana",
+    ],
+    alsoUses: [
+      "Flyway", "JUnit", "Testcontainers", "RESTful APIs", "GitHub Actions", "CI/CD",
+      "Unit Testing", "Integration Testing", "Maven", "Vite", "SQL",
+    ],
+    category: "Back-End",
+    github: "https://github.com/gadatiaamaan/SteadyHook",
+    webapp: "",
+  },
+  {
     id: "visionaid",
     highlighted: true,
     title: "VisionAid STATS",
@@ -605,7 +630,6 @@ export const projects = [
   },
   {
     id: "low-code",
-    highlighted: true,
     title: "Low-Code No-Code Platform",
     date: "2023",
     summary:
