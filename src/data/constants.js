@@ -302,7 +302,7 @@ export const experiences = [
     role: "Contracting Department Co-Op Intern",
     company: "Eli Lilly and Company",
     shortName: "Eli Lilly",
-    date: "Jun 2019 - Jul 2020",
+    date: "Jul 2019 - Jun 2020",
     type: "Co-op",
     setting: "On-site in Indianapolis, IN",
     highlights: [
