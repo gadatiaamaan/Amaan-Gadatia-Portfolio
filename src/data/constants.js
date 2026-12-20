@@ -421,8 +421,8 @@ export const strengths = [
     items: [
       {
         name: "Ownership",
-        proof: "Took CareerTracker from an idea to a released product, including its tests, documentation, and deployment.",
-        evidence: ["careertracker"],
+        proof: "Took MyCareerTrack from an idea to a released product, including its tests, documentation, and deployment.",
+        evidence: ["mycareertrack"],
       },
       {
         name: "Dependability",
@@ -537,19 +537,19 @@ export const community = [
  */
 export const projects = [
   {
-    id: "careertracker",
+    id: "mycareertrack",
     featured: true,
-    title: "CareerTracker: AI-Powered Job Search Platform",
+    title: "MyCareerTrack: AI-Powered Job Search Platform",
     date: "2026",
     summary:
       "An open-source platform that keeps every application, interview, and follow-up in one place, scores each job against your profile, and tailors a resume without ever inventing experience.",
     description:
       "Built and launched an open-source, full-stack job search platform that keeps every application, deadline, interview, and follow-up in one place, with a dashboard showing what needs attention today. Paste a job posting or an interview email and the form fills itself in; each job gets a profile-match score with skill gaps, plus a tailored resume and cover letter. Integrated OpenAI and Google Gemini behind a provider-agnostic interface powering 6 AI features, with server-side guardrails that build every resume from real profile records so the AI can reword and prioritize but never invent experience. Built with a Java 21 Spring Boot REST API, PostgreSQL with Flyway migrations, and a React 19 + TypeScript frontend, shipped as a single Docker image with optional password sign-in, rate limiting, and SSRF protection. Backed by 100+ integration tests with JUnit and Testcontainers, CI on GitHub Actions, one-command Docker setup, and one-click deployment to Render.",
-    image: "projects/careertracker.webp",
+    image: "projects/mycareertrack.webp",
     gallery: [
-      { image: "projects/careertracker-match.webp", caption: "Profile match with strengths and gaps" },
-      { image: "projects/careertracker-resume.webp", caption: "A resume tailored from real profile entries" },
-      { image: "projects/careertracker-autofill.webp", caption: "An interview filled in from an email" },
+      { image: "projects/mycareertrack-match.webp", caption: "Profile match with strengths and gaps" },
+      { image: "projects/mycareertrack-resume.webp", caption: "A resume tailored from real profile entries" },
+      { image: "projects/mycareertrack-autofill.webp", caption: "An interview filled in from an email" },
     ],
     tags: [
       "Java", "Spring Boot", "React.js", "TypeScript", "PostgreSQL", "LLMs",
@@ -560,7 +560,7 @@ export const projects = [
       "RESTful APIs", "Integration Testing", "CI/CD", "Generative AI",
     ],
     category: "Full-Stack",
-    github: "https://github.com/gadatiaamaan/CareerTracker",
+    github: "https://github.com/gadatiaamaan/MyCareerTrack",
     webapp: "",
   },
   {

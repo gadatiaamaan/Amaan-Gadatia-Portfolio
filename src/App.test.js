@@ -44,7 +44,7 @@ test('selecting a skill shows where it was used and opens the project', () => {
   render(<App />);
   fireEvent.click(screen.getByText('Flyway'));
   const panel = screen.getByText("Where I've used Flyway:").parentElement;
-  fireEvent.click(within(panel).getByText('CareerTracker'));
+  fireEvent.click(within(panel).getByText('MyCareerTrack'));
   const dialog = screen.getByRole('dialog');
   expect(within(dialog).getByRole('link', { name: /View code/ })).toHaveAttribute('href', projects[0].github);
   fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }));
@@ -122,7 +122,7 @@ test('selecting a strength shows an example with links', () => {
   expect(section.getByText('USAA')).toHaveAttribute('href', '#experience-usaa');
   fireEvent.click(section.getByText('Ownership'));
   expect(section.queryByText('USAA')).not.toBeInTheDocument();
-  fireEvent.click(section.getByText('CareerTracker'));
+  fireEvent.click(section.getByText('MyCareerTrack'));
   expect(screen.getByRole('dialog')).toBeInTheDocument();
 });
 
