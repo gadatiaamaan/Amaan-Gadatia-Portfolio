@@ -472,11 +472,12 @@ export const education = [
     shortName: "Oxford",
     degree: "Oxford Artificial Intelligence Programme (Executive Certificate)",
     date: "Sep 2026 - Nov 2026",
-    grade: "Completed",
+    grade: "Certificate earned Dec 2026",
+    credentialUrl: "https://oxford.credential.getsmarter.com/048655d8-56ef-4c39-9b83-befe0853a813",
     desc: "Studied the strategic deployment, ethical implications, and business applications of AI, and how to drive adoption at the enterprise level.",
     topics: [
-      "Supervised, Unsupervised & Reinforcement Learning", "Neural Networks",
-      "Generative AI", "AI Strategy",
+      "Supervised, Unsupervised & Reinforcement Learning", "Neural Networks", "Deep Learning",
+      "Generative AI", "Large Language Models", "Natural Language Processing", "Computer Vision", "AI Strategy",
     ],
   },
   {

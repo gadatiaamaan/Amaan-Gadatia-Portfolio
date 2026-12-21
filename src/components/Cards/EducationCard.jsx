@@ -36,6 +36,12 @@ const Meta = styled.p`
   }
 `;
 
+const Credential = styled.a`
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 600;
+`;
+
 const Desc = styled.p`
   margin-top: 4px;
 `;
@@ -47,7 +53,7 @@ const Topics = styled.p`
 `;
 
 const EducationCard = ({ education }) => {
-  const { id, img, school, degree, date, grade, desc, topics } = education;
+  const { id, img, school, degree, date, grade, desc, topics, credentialUrl } = education;
   return (
     <Card id={`education-${id}`}>
       <Top>
@@ -63,6 +69,11 @@ const EducationCard = ({ education }) => {
       </Meta>
       <Desc>{desc}</Desc>
       <Topics>{topics.join(', ')}</Topics>
+      {credentialUrl && (
+        <Credential href={credentialUrl} target="_blank" rel="noreferrer">
+          View the certificate
+        </Credential>
+      )}
     </Card>
   );
 };
