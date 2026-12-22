@@ -61,7 +61,7 @@ Sixty tests cover the page, including the strengths, the job match, its fallback
 It is sent to Anthropic's Claude for the comparison. This site doesn't store it.
 
 **Are the project images real?**
-MyCareerTrack, SteadyHook, and this portfolio use real screenshots. The other main projects use illustrations, and their details say so.
+MyCareerTrack, ThermaRoute, SteadyHook, and this portfolio use real screenshots. The other main projects use illustrations, and their details say so.
 
 ---
 

@@ -565,6 +565,33 @@ export const projects = [
     webapp: "https://mycareertrack.netlify.app",
   },
   {
+    id: "thermaroute",
+    highlighted: true,
+    title: "ThermaRoute: Cold-Chain Monitoring for Air Cargo",
+    date: "2026",
+    summary:
+      "An open-source system that watches medicine shipped by air, forecasts which shipments will be ruined by heat, cold, or flight delays, and finds the fix in time.",
+    description:
+      "Insulin, vaccines, and many other medicines must stay within a temperature range from factory to pharmacy, and a delayed flight can leave them on a hot ramp or in a freezing hold. ThermaRoute watches every shipment's tracker as readings arrive, forecasts each one's chance of being ruined from flight delays and the weather, and recommends a cool-room hold or another flight when it is high. Built with Java 21, Spring Boot, Kafka Streams, and TimescaleDB, with a React and TypeScript dashboard. It replays three real days of 2024, with every flight between 17 US airports and their real delays and weather, using delay models built from a million flights. Across those days, acting on its forecasts cut ruined shipments from 16 to 1, saving $7.9M of medicine. It keeps a tamper-evident audit trail, escalates alerts that nobody acknowledges, and writes deviation reports with a template or Gemini, checking every number against the facts. Crash tests that killed a server or Kafka partway through a day lost nothing and stored nothing twice. Backed by 94 server tests, two of them whole days against real Kafka and TimescaleDB, with Prometheus and Grafana for monitoring.",
+    image: "projects/thermaroute.webp",
+    gallery: [
+      { image: "projects/thermaroute-shipment.webp", caption: "A shipment held in a cool room before its flight" },
+      { image: "projects/thermaroute-compare.webp", caption: "Three days with and without ThermaRoute acting" },
+    ],
+    tags: [
+      "Java", "Spring Boot", "Apache Kafka", "Kafka Streams", "TimescaleDB", "React.js",
+      "TypeScript", "Docker", "Distributed Systems", "Data Engineering",
+    ],
+    alsoUses: [
+      "PostgreSQL", "Python", "DuckDB", "Monte Carlo Simulation", "Google Gemini", "Flyway",
+      "JUnit", "Testcontainers", "Prometheus", "Grafana", "RESTful APIs", "GitHub Actions", "CI/CD",
+      "Integration Testing", "Maven", "Vite", "SQL",
+    ],
+    category: "Back-End",
+    github: "https://github.com/gadatiaamaan/ThermaRoute",
+    webapp: "https://thermaroute.netlify.app",
+  },
+  {
     id: "steadyhook",
     highlighted: true,
     title: "SteadyHook: Reliable Webhook Delivery",
