@@ -8,7 +8,10 @@ import { Grid, More, MoreActions, MoreTitle, Row } from './ProjectsStyle';
 const SHOWN_AT_FIRST = 4;
 
 const withImages = projects.filter(({ featured, highlighted }) => featured || highlighted);
-const others = projects.filter(({ featured, highlighted, unlisted }) => !featured && !highlighted && !unlisted);
+// Newest first; projects from the same year keep the order they're listed in.
+const others = projects
+  .filter(({ featured, highlighted, unlisted }) => !featured && !highlighted && !unlisted)
+  .sort((a, b) => Number(b.date) - Number(a.date));
 
 const Projects = ({ onOpen }) => {
   const [showAll, setShowAll] = useState(false);
@@ -18,7 +21,13 @@ const Projects = ({ onOpen }) => {
       <SectionIntro>Select a project for the full story.</SectionIntro>
       <Grid>
         {withImages.map((project) => (
-          <ProjectCard key={project.id} project={project} featured={project.featured} onOpen={onOpen} />
+          <ProjectCard
+            key={project.id}
+            project={project}
+            featured={project.featured}
+            flipped={project.featured && withImages.filter((p) => p.featured).indexOf(project) % 2 === 1}
+            onOpen={onOpen}
+          />
         ))}
       </Grid>
       <MoreTitle>More projects</MoreTitle>

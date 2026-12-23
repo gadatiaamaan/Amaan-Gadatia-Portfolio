@@ -40,7 +40,7 @@ export const metrics = [
   { value: "$58B+", label: "in annual insurance payments run through systems I supported at USAA" },
   { value: "3–5K", label: "transactions per second through event-driven services I built" },
   { value: "~70%", label: "lower system latency after observability and alerting work" },
-  { value: "100%", label: "committed to learning: I earned a 4.0 master's and an Oxford AI certificate while working full‑time" },
+  { value: "4.0 GPA", label: "in my Georgia Tech AI master's, earned while working full‑time, plus an Oxford AI certificate" },
 ];
 
 /*
@@ -531,8 +531,8 @@ export const community = [
 /*
  * Projects section data
  * `summary` is the short text on the page; `description` is shown in the dialog.
- * `featured` gets the large card, `highlighted` gets a card with an image, and
- * the rest are listed under "More projects" in this order. `unlisted` projects
+ * `featured` gets a large card, `highlighted` gets a card with an image (keep these to a multiple of three,
+ * so the row of cards is full), and the rest are listed under "More projects", newest first. `unlisted` projects
  * are left out of the section, but still open from the skills and the job match.
  * Set `illustration: true` when the image is a drawing and not a real screenshot.
  */
@@ -566,7 +566,7 @@ export const projects = [
   },
   {
     id: "thermaroute",
-    highlighted: true,
+    featured: true,
     title: "ThermaRoute: Cold-Chain Monitoring for Air Cargo",
     date: "2026",
     summary:

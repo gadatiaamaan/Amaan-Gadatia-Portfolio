@@ -24,6 +24,18 @@ const Card = styled.article`
         align-items: center;
       }
     `}
+  /* Every second large card puts its image on the right, so two in a row don't look repeated */
+  ${({ $featured, $flipped }) =>
+    $featured &&
+    $flipped &&
+    css`
+      @media (min-width: 900px) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        & > :first-child {
+          order: 2;
+        }
+      }
+    `}
 `;
 
 const Media = styled.div`
@@ -106,10 +118,10 @@ const Summary = styled.p`
   line-height: 1.5;
 `;
 
-const ProjectCard = ({ project, featured, onOpen }) => {
+const ProjectCard = ({ project, featured, flipped, onOpen }) => {
   const tags = project.tags.slice(0, featured ? 6 : 3);
   return (
-    <Card $featured={featured}>
+    <Card $featured={featured} $flipped={flipped}>
       <Media $featured={featured}>
         <img src={imageUrl(project.image)} alt="" loading="lazy" width="1200" height="675" />
       </Media>
