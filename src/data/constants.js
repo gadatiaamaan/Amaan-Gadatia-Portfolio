@@ -40,7 +40,7 @@ export const metrics = [
   { value: "$58B+", label: "in annual insurance payments run through systems I supported at USAA" },
   { value: "3–5K", label: "transactions per second through event-driven services I built" },
   { value: "~70%", label: "lower system latency after observability and alerting work" },
-  { value: "4.0 GPA", label: "in my Georgia Tech AI master's, earned while working full‑time, plus an Oxford AI certificate" },
+  { value: "100%", label: "adaptable: I learn new tools fast and fit right into new teams, from startups to USAA" },
 ];
 
 /*
